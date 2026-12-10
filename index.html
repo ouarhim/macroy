@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MacRoy Menu en ligne</title>
+<meta name="claude:search" content="Digital menu and ordering page for MacRoy Mac &amp; Cheese, a cheesy fast-food shop in Laâyoune. Visitors pick Mac N’Cheese, Tacos, Sandwich, Panini and Bissap, review a cart, fill in name, phone and location, then send the order as a WhatsApp message. Dark brand look with cheese-yellow accents, category tabs and a bottom cart bar. Also called a restaurant order form or online menu.">
+<meta name="theme-color" content="#0d0d0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Design plan: one dark brand world. Black ground, cheese-yellow signal, cream text, a yellow wave as the signature edge.
+   Layout: left-aligned hero with a cheese-wheel graphic, yellow info band, sticky category pills, card grid, bottom cart bar + order sheet. */
+:root{
+  --ink:#0d0d0c; --panel:#1b1a17; --line:#2f2c26; --cream:#FFF6E0; --muted:#bfb6a4;
+  --cheese:#FFC20E; --cheddar:#F28C0F; --wa:#25D366; --danger:#ff7a6e;
+  --font-display:'Fredoka','Baloo 2','Nunito','Trebuchet MS',system-ui,sans-serif;
+  --font-body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--cream);font:400 1rem/1.5 var(--font-body);padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:var(--font-display);margin:0;text-wrap:balance}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--cheese);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="ic-mac" viewBox="0 0 64 64">
+    <path d="M14 30h36l-4 26a3 3 0 0 1-3 2H21a3 3 0 0 1-3-2z" fill="var(--cream)"/>
+    <path d="M18 49q4-5 7 0t7 0 7 0 7 0" fill="none" stroke="var(--cheese)" stroke-width="3" stroke-linecap="round"/>
+    <rect x="10" y="24" width="44" height="9" rx="4.5" fill="var(--cheese)"/>
+    <path d="M17 31v8M32 31v12M47 31v7" stroke="var(--cheese)" stroke-width="5" stroke-linecap="round"/>
+    <path d="M17 22a7 7 0 0 1 14 0M33 22a7 7 0 0 1 14 0" fill="none" stroke="var(--cheese)" stroke-width="5" stroke-linecap="round"/>
+    <path d="M25 13a6 6 0 0 1 12 0" fill="none" stroke="var(--cheddar)" stroke-width="5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="ic-tacos" viewBox="0 0 64 64">
+    <path d="M6 46a26 26 0 0 1 52 0z" fill="var(--cheese)"/>
+    <path d="M13 42a19 19 0 0 1 38 0" fill="none" stroke="var(--cream)" stroke-width="4" stroke-linecap="round"/>
+    <path d="M20 42a12 12 0 0 1 24 0" fill="none" stroke="var(--cheddar)" stroke-width="4" stroke-linecap="round"/>
+    <rect x="4" y="46" width="56" height="5" rx="2.5" fill="var(--cream)"/>
+  </symbol>
+  <symbol id="ic-sandwich" viewBox="0 0 64 64">
+    <path d="M8 28a24 14 0 0 1 48 0z" fill="var(--cheese)"/>
+    <circle cx="24" cy="21" r="1.8" fill="var(--cream)"/><circle cx="33" cy="17" r="1.8" fill="var(--cream)"/><circle cx="42" cy="22" r="1.8" fill="var(--cream)"/>
+    <rect x="6" y="31" width="52" height="5" rx="2.5" fill="var(--cream)"/>
+    <path d="M7 41q6 5 12.5 0t12.5 0 12.5 0 12 0" fill="none" stroke="var(--cheddar)" stroke-width="5" stroke-linecap="round"/>
+    <rect x="8" y="47" width="48" height="10" rx="5" fill="var(--cheese)"/>
+  </symbol>
+  <symbol id="ic-panini" viewBox="0 0 64 64">
+    <rect x="5" y="20" width="54" height="26" rx="13" fill="var(--cheese)"/>
+    <rect x="5" y="31" width="54" height="4" fill="var(--cream)"/>
+    <path d="M20 20l-7 26M33 20l-7 26M46 20l-7 26" stroke="#0d0d0c" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+    <path d="M47 46v8" stroke="var(--cream)" stroke-width="5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="ic-drink" viewBox="0 0 64 64">
+    <path d="M38 16l7-11" stroke="var(--cheese)" stroke-width="4" stroke-linecap="round"/>
+    <path d="M17 15h30l-4 40a3 3 0 0 1-3 3H24a3 3 0 0 1-3-3z" fill="#b5123f"/>
+    <rect x="25" y="27" width="10" height="10" rx="2" fill="var(--cream)" opacity=".3" transform="rotate(-10 30 32)"/>
+    <rect x="33" y="38" width="9" height="9" rx="2" fill="var(--cream)" opacity=".3" transform="rotate(12 37 42)"/>
+    <circle cx="47" cy="17" r="8" fill="var(--cheese)"/><circle cx="47" cy="17" r="5" fill="none" stroke="var(--cream)" stroke-width="1.5"/>
+    <path d="M20 15c0-7 7-9 11-5-1 6-6 8-11 5z" fill="#2e7d32"/>
+  </symbol>
+</svg>
+
+<style>
+.open-banner{background:var(--cream);color:#111;font-size:.9rem;font-weight:500}
+.open-banner .wrap{display:flex;gap:10px;align-items:center;justify-content:center;padding:9px 0;text-align:center;flex-wrap:wrap}
+.open-banner b{font-family:var(--font-display);font-weight:600}
+</style>
+<div class="open-banner" id="openBanner" role="note">
+  <div class="wrap"><b>Ouverture le samedi 19 décembre à Laâyoune.</b><span>Les commandes sont traitées à partir de l’ouverture.</span></div>
+</div>
+
+<style>
+.hero{position:relative;overflow:hidden;padding:36px 0 52px;background:radial-gradient(55% 90% at 85% 15%,rgba(255,194,14,.16),transparent 62%),var(--ink)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:center}
+.logo{display:block;width:clamp(210px,34vw,340px);height:auto;margin-bottom:22px}
+.hero h1{font-weight:700;font-style:italic;font-size:clamp(2.4rem,6.4vw,4.6rem);line-height:.98;letter-spacing:-.01em}
+.hero h1 em{color:var(--cheese);font-style:italic}
+.lead{max-width:34rem;color:var(--muted);font-size:1.05rem;margin:18px 0 22px}
+.steps{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
+.steps li{display:flex;align-items:center;gap:9px;padding:7px 14px 7px 8px;border:1px solid var(--line);border-radius:999px;background:rgba(27,26,23,.7);font-size:.92rem;font-weight:500}
+.steps b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--cheese);color:#111;font:600 .85rem var(--font-display)}
+.wheel{justify-self:end;width:clamp(210px,36vw,430px);aspect-ratio:1;border-radius:50%;background:
+  radial-gradient(circle at 30% 34%,#0d0d0c 0 8.5%,transparent 9%),
+  radial-gradient(circle at 66% 26%,#0d0d0c 0 5.5%,transparent 6%),
+  radial-gradient(circle at 58% 62%,#0d0d0c 0 10.5%,transparent 11%),
+  radial-gradient(circle at 24% 70%,#0d0d0c 0 4.5%,transparent 5%),
+  radial-gradient(circle at 80% 56%,#0d0d0c 0 3.5%,transparent 4%),
+  var(--cheese);
+  box-shadow:inset -22px -28px 0 0 rgba(242,140,15,.5),0 30px 80px rgba(255,194,14,.18);animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px) rotate(2deg)}}
+.wave-wrap{background:var(--ink);line-height:0}
+.wave{display:block;width:100%;height:44px}
+.band{background:var(--cheese);color:#111}
+.band ul{list-style:none;margin:0;padding:6px 0 26px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.band strong{display:block;font:600 1.1rem var(--font-display)}
+.band span{font-size:.92rem;line-height:1.35;display:block;margin-top:2px}
+@media (max-width:760px){
+  .hero{padding-top:26px}
+  .hero .wrap{grid-template-columns:1fr}
+  .wheel{position:absolute;right:-80px;top:70px;width:230px;opacity:.4;z-index:0}
+  .hero .wrap>div:first-child{position:relative;z-index:1}
+  .band ul{grid-template-columns:1fr;gap:12px}
+}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <img class="logo" alt="MacRoy Mac &amp; Cheese" src="data:image/png;base64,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">
+      <h1>Choisis, commande, <em>savoure.</em></h1>
+      <p class="lead">Ajoute tes plats, indique ton nom et ta position, puis envoie ta commande sur WhatsApp. On s’occupe du reste.</p>
+      <ol class="steps" aria-label="Comment commander">
+        <li><b>1</b>Choisis tes plats</li>
+        <li><b>2</b>Remplis tes infos</li>
+        <li><b>3</b>Envoie sur WhatsApp</li>
+      </ol>
+    </div>
+    <div class="wheel" aria-hidden="true"></div>
+  </div>
+</header>
+<div class="wave-wrap" aria-hidden="true">
+  <svg class="wave" viewBox="0 0 1440 44" preserveAspectRatio="none"><path d="M0 26C150 -6 300 50 480 24S800 -4 980 24s290 18 460-4V44H0z" fill="#FFC20E"/></svg>
+</div>
+<section class="band" aria-label="Infos pratiques">
+  <div class="wrap">
+    <ul>
+      <li><strong>Tout avec frites + sauce</strong><span>Mac, tacos, sandwichs et paninis sont servis avec frites et sauce.</span></li>
+      <li><strong>Livraison disponible</strong><span>Service payant. Les frais sont confirmés avec toi sur WhatsApp.</span></li>
+      <li><strong>Commande sur WhatsApp</strong><span>On reçoit ton panier avec ton nom, ton numéro et ta position.</span></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:rgba(13,13,12,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;gap:8px;overflow-x:auto;padding:12px 0;scrollbar-width:none}
+.nav-in::-webkit-scrollbar{display:none}
+.pill{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:7px 16px 7px 8px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--cream);font:500 .95rem var(--font-body);text-decoration:none;transition:background .2s,border-color .2s,color .2s}
+.pill svg{width:26px;height:26px}
+.pill:hover{border-color:var(--cheese)}
+.pill.on{background:var(--cheese);border-color:var(--cheese);color:#111}
+</style>
+<nav class="nav" aria-label="Catégories"><div class="wrap nav-in" id="nav"></div></nav>
+
+<style>
+.cat{padding:34px 0 8px;scroll-margin-top:70px}
+.cat-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.cat-ic{width:52px;height:52px;padding:7px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+.cat-head h2{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:700;font-style:italic}
+.note{padding:4px 12px;border-radius:999px;background:rgba(255,194,14,.12);color:var(--cheese);font-size:.82rem;font-weight:500;border:1px solid rgba(255,194,14,.3)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:12px}
+.card{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:132px;padding:16px;border-radius:20px;background:var(--panel);border:1px solid var(--line);transition:border-color .2s,transform .2s,background .2s}
+.card:hover{transform:translateY(-2px);border-color:#4a4537}
+.card.in{border-color:var(--cheese);background:#201e18}
+.card-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.card h3{font-size:1.2rem;font-weight:600;line-height:1.15}
+.price{font:600 1.1rem var(--font-display);color:var(--cheese);white-space:nowrap}
+.desc{margin:-8px 0 0;color:var(--muted);font-size:.9rem}
+.add{width:100%;padding:11px 16px;border-radius:999px;background:var(--cheese);color:#111;font:600 .98rem var(--font-body);transition:transform .15s,background .2s}
+.add:hover{background:#ffd03d}
+.add:active{transform:scale(.97)}
+.step{display:flex;align-items:center;justify-content:space-between;background:#2a2720;border-radius:999px;padding:4px}
+.step button{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--cheese);color:#111;font:700 1.25rem/1 var(--font-body)}
+.step output{min-width:2ch;text-align:center;font:600 1.1rem var(--font-display)}
+.step.small button{width:32px;height:32px;font-size:1.1rem}
+</style>
+<main class="wrap" id="menu" aria-label="Menu"></main>
+
+<style>
+.foot{margin-top:56px;border-top:1px solid var(--line);padding:32px 0 20px;color:var(--muted);font-size:.92rem}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:center}
+.foot img{width:150px;height:auto}
+.foot a{color:var(--cheese);text-underline-offset:3px}
+.foot p{margin:4px 0}
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <img alt="MacRoy Mac &amp; Cheese" id="footLogo" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+    <div>
+      <p><strong style="color:var(--cream)">MacRoy Mac &amp; Cheese · Laâyoune</strong></p>
+      <p>WhatsApp : <a href="https://wa.me/212720041477" target="_blank" rel="noopener">07 20 04 14 77</a> · Instagram : <a href="https://www.instagram.com/mac_roy_laayoune/" target="_blank" rel="noopener">@mac_roy_laayoune</a></p>
+      <p>Prix en dirhams (DH). Livraison payante, frais selon la zone.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+.bar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;width:min(560px,100% - 28px);display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 22px;border-radius:999px;background:var(--cheese);color:#111;box-shadow:0 14px 40px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.2);font:600 1.02rem var(--font-body);transition:transform .2s}
+.bar:hover{transform:translateX(-50%) translateY(-2px)}
+.bar.bump{animation:bump .35s}
+@keyframes bump{40%{transform:translateX(-50%) scale(1.04)}}
+.bar .count{display:grid;place-items:center;min-width:28px;height:28px;padding:0 8px;border-radius:999px;background:#111;color:var(--cheese);font:600 .9rem var(--font-display)}
+.bar .left{display:flex;align-items:center;gap:10px}
+.bar .total{font:700 1.15rem var(--font-display)}
+</style>
+<button class="bar" id="bar" type="button" hidden aria-haspopup="dialog">
+  <span class="left"><span class="count" id="barCount">0</span>Voir ma commande</span>
+  <span class="total" id="barTotal">0 DH</span>
+</button>
+
+<style>
+dialog.sheet{border:0;padding:0;color:var(--cream);background:#14130f;width:100%;max-width:none;max-height:93dvh;margin:0;inset:auto 0 0 0;border-radius:26px 26px 0 0;overflow:hidden}
+dialog.sheet[open]{display:flex;flex-direction:column;animation:rise .28s ease-out}
+dialog.sheet::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(4px)}
+@keyframes rise{from{transform:translateY(40px);opacity:0}}
+@media (min-width:720px){dialog.sheet{width:580px;inset:50% auto auto 50%;transform:translate(-50%,-50%);border-radius:26px;max-height:90dvh;animation:none}}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line)}
+.sheet-head h2{font-size:1.5rem;font-weight:700;font-style:italic}
+.x{width:40px;height:40px;border-radius:50%;background:var(--panel);font-size:1.3rem;line-height:1}
+.sheet-body{overflow-y:auto;padding:6px 22px 24px;overscroll-behavior:contain}
+.lines{list-style:none;margin:0;padding:0}
+.line{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.line-info strong{display:block;font:600 1.02rem var(--font-display);line-height:1.2}
+.line-info span{color:var(--muted);font-size:.85rem}
+.line .step{grid-column:1;justify-self:start;width:128px}
+.line-total{grid-column:2;grid-row:1/3;font:600 1.05rem var(--font-display);color:var(--cheese);align-self:center}
+.empty{padding:22px 0;color:var(--muted)}
+.sum{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0 4px;font:600 1.1rem var(--font-display)}
+.sum b{font-size:1.5rem;color:var(--cheese)}
+.fee{margin:0 0 6px;color:var(--muted);font-size:.88rem}
+form{display:grid;gap:16px;margin-top:18px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend,label.lab{display:block;margin-bottom:7px;font-size:.88rem;font-weight:600;color:var(--cream)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{display:block;text-align:center;padding:10px 8px;border-radius:999px;font-weight:600;cursor:pointer;transition:background .2s,color .2s}
+.seg input:checked+label{background:var(--cheese);color:#111}
+.seg input:focus-visible+label{outline:3px solid var(--cheese);outline-offset:2px}
+.field input,.field textarea{width:100%;padding:13px 15px;border-radius:14px;border:1.5px solid var(--line);background:var(--panel);color:var(--cream);font-size:1rem}
+.field textarea{min-height:76px;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:#8b8374}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--cheese);box-shadow:0 0 0 3px rgba(255,194,14,.2)}
+.field [aria-invalid="true"]{border-color:var(--danger)}
+.err{margin:6px 2px 0;color:var(--danger);font-size:.85rem;min-height:0}
+.err:empty{display:none}
+.loc{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.ghost{padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);font-weight:600;font-size:.92rem;transition:border-color .2s}
+.ghost:hover{border-color:var(--cheese)}
+.loc-status{font-size:.85rem;color:var(--muted)}
+.loc-status.ok{color:var(--cheese)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:16px 20px;border-radius:999px;font:700 1.05rem var(--font-body);text-decoration:none;text-align:center}
+.btn.wa{background:var(--wa);color:#06220f}
+.btn.wa:hover{filter:brightness(1.08)}
+.btn.wa[aria-disabled="true"]{opacity:.5}
+.btn svg{width:22px;height:22px}
+.row2{display:grid;gap:10px}
+.status{min-height:1.2em;margin:0;color:var(--cheese);font-size:.9rem}
+details.prev{border:1px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--panel)}
+details.prev summary{cursor:pointer;font-weight:600;font-size:.9rem}
+details.prev pre{white-space:pre-wrap;word-break:break-word;margin:10px 0 0;font:400 .85rem/1.5 var(--font-body);color:var(--muted)}
+</style>
+<dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
+  <div class="sheet-head">
+    <h2 id="sheetTitle">Ma commande</h2>
+    <button class="x" type="button" id="closeSheet" aria-label="Fermer">×</button>
+  </div>
+  <div class="sheet-body">
+    <ul class="lines" id="lines"></ul>
+    <div class="sum"><span>Total produits</span><b id="sumTotal">0 DH</b></div>
+    <p class="fee" id="feeNote">Livraison payante : les frais dépendent de ta zone et sont confirmés sur WhatsApp.</p>
+
+    <form id="form" novalidate>
+      <fieldset>
+        <legend>Comment veux-tu être servi ?</legend>
+        <div class="seg">
+          <input type="radio" name="mode" id="m-liv" value="livraison" checked><label for="m-liv">Livraison</label>
+          <input type="radio" name="mode" id="m-emp" value="emporter"><label for="m-emp">À emporter</label>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label class="lab" for="name">Ton nom</label>
+        <input id="name" name="name" type="text" autocomplete="name" placeholder="Ex : Sara" aria-describedby="e-name">
+        <p class="err" id="e-name" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label class="lab" for="phone">Ton numéro de téléphone</label>
+        <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78" aria-describedby="e-phone">
+        <p class="err" id="e-phone" role="alert"></p>
+      </div>
+
+      <div class="field" id="addrBox">
+        <label class="lab" for="addr">Ton adresse ou un repère</label>
+        <textarea id="addr" name="addr" placeholder="Quartier, rue, immeuble, repère connu…" aria-describedby="e-addr"></textarea>
+        <div class="loc">
+          <button class="ghost" type="button" id="locBtn">📍 Partager ma position</button>
+          <span class="loc-status" id="locStatus" aria-live="polite"></span>
+        </div>
+        <p class="err" id="e-addr" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label class="lab" for="note">Remarques (facultatif)</label>
+        <textarea id="note" name="note" placeholder="Sauce, sans piment, étage…"></textarea>
+      </div>
+
+      <details class="prev"><summary>Aperçu du message WhatsApp</summary><pre id="preview"></pre></details>
+
+      <div class="row2">
+        <a class="btn wa" id="sendBtn" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.4 15.1L2 22l5-1.6A9.9 9.9 0 1 0 12.04 2zm0 1.8a8.1 8.1 0 1 1-4.3 15l-.3-.2-2.9.9.9-2.8-.2-.3A8.1 8.1 0 0 1 12.04 3.8zM8.6 7.3c-.2 0-.5.1-.7.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.7-.4l-1.7-.8c-.2-.1-.5-.1-.7.2l-.8 1c-.1.2-.3.2-.6.1-.3-.1-1.2-.4-2.2-1.4-.8-.8-1.4-1.7-1.5-2-.2-.3 0-.4.1-.6l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4z"/></svg>
+          Envoyer sur WhatsApp
+        </a>
+        <button class="ghost" type="button" id="copyBtn">Copier le message</button>
+        <p class="status" id="status" role="status"></p>
+      </div>
+    </form>
+  </div>
+</dialog>
+
+<noscript><p style="padding:24px;text-align:center">Ce menu a besoin de JavaScript pour fonctionner. Écris-nous directement sur WhatsApp : 07 20 04 14 77.</p></noscript>
+
+<script>
+(() => {
+  /* ---------- Réglages à modifier ---------- */
+  const CONFIG = {
+    whatsapp: '212720041477',                 // numéro WhatsApp au format international, sans + (07 20 04 14 77 -> 212720041477)
+    openingISO: '2026-12-19T00:00:00',  // la bannière d'ouverture disparaît à cette date
+    currency: 'DH',
+    storeKey: 'macroy.menu.v1'
+  };
+
+  /* ---------- Menu (prix confirmés par le client) ---------- */
+  const MENU = [
+    { id:'mac', title:'Mac N’Cheese', icon:'ic-mac', note:'Servi avec frites + sauce',
+      items:[['Normal',25],['Spicy',28],['Crispy',30],['Cordon bleu',30],['Viande hachée',35],['Merguez',35]] },
+    { id:'tacos', title:'Tacos N’Cheese', icon:'ic-tacos', note:'Servi avec frites + sauce',
+      items:[['Crispy',30],['Spicy',35],['Viande hachée',35],['Merguez',35],['Cordon bleu',35],['Mix',45]] },
+    { id:'sandwich', title:'Sandwich', icon:'ic-sandwich', note:'Servi avec frites + sauce',
+      items:[['Crispy',15],['Spicy',15],['Thon',15],['Kafta',22],['Merguez',22],['Cordon bleu',25],['Mix',30]] },
+    { id:'panini', title:'Panini N’Cheese', icon:'ic-panini', note:'Servi avec frites + sauce',
+      items:[['Crispy poulet',22],['Spicy',22],['Thon',22],['Viande hachée',25],['Merguez',25],['Cordon bleu',25],['Mix',30]] },
+    { id:'boisson', title:'Boisson', icon:'ic-drink', note:'', solo:true,
+      items:[['Bissap naturel',15,'Menthe et citron']] }
+  ];
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const money = n => n + ' ' + CONFIG.currency;
+  const cart = new Map();
+  const catalog = new Map();
+  let coords = null;
+
+  MENU.forEach(cat => cat.items.forEach((it, i) => {
+    catalog.set(cat.id + '-' + i, { id: cat.id + '-' + i, name: it[0], price: it[1],
+      label: cat.solo ? it[0] : cat.title + ' ' + it[0], food: !cat.solo });
+  }));
+
+  /* ---------- Rendu du menu ---------- */
+  const card = (cat, it, i) => {
+    const id = cat.id + '-' + i;
+    return `<article class="card" data-card="${id}">
+      <div class="card-top"><h3>${it[0]}</h3><span class="price">${money(it[1])}</span></div>
+      ${it[2] ? `<p class="desc">${it[2]}</p>` : ''}
+      <div>
+        <button type="button" class="add" data-add="${id}">Ajouter</button>
+        <div class="step" hidden>
+          <button type="button" data-dec="${id}" aria-label="Retirer : ${cat.title} ${it[0]}">−</button>
+          <output aria-live="polite">0</output>
+          <button type="button" data-inc="${id}" aria-label="Ajouter : ${cat.title} ${it[0]}">+</button>
+        </div>
+      </div></article>`;
+  };
+  $('#menu').innerHTML = MENU.map(cat => `
+    <section class="cat" id="${cat.id}" aria-labelledby="h-${cat.id}">
+      <header class="cat-head">
+        <svg class="cat-ic" aria-hidden="true"><use href="#${cat.icon}"/></svg>
+        <h2 id="h-${cat.id}">${cat.title}</h2>${cat.note ? `<span class="note">${cat.note}</span>` : ''}
+      </header>
+      <div class="grid">${cat.items.map((it, i) => card(cat, it, i)).join('')}</div>
+    </section>`).join('');
+
+  $('#nav').innerHTML = MENU.map(cat =>
+    `<a class="pill" href="#${cat.id}" data-target="${cat.id}"><svg aria-hidden="true"><use href="#${cat.icon}"/></svg>${cat.title}</a>`).join('');
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $('#nav').addEventListener('click', e => {
+    const a = e.target.closest('.pill'); if (!a) return;
+    e.preventDefault();
+    document.getElementById(a.dataset.target).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  });
+  const pills = [...document.querySelectorAll('.pill')];
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      pills.forEach(p => p.classList.toggle('on', p.dataset.target === en.target.id));
+      const on = pills.find(p => p.classList.contains('on'));
+      if (on) $('#nav').scrollTo({ left: on.offsetLeft - 20, behavior: reduce ? 'auto' : 'smooth' });
+    }), { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('.cat').forEach(s => io.observe(s));
+  }
+
+  /* ---------- Panier ---------- */
+  const setQty = (id, q) => { q = Math.max(0, Math.min(50, q)); q ? cart.set(id, q) : cart.delete(id); update(true); };
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-add],[data-inc],[data-dec]'); if (!t) return;
+    const id = t.dataset.add || t.dataset.inc || t.dataset.dec;
+    const cur = cart.get(id) || 0;
+    setQty(id, t.dataset.dec ? cur - 1 : cur + 1);
+  });
+
+  const total = () => [...cart].reduce((s, [id, q]) => s + catalog.get(id).price * q, 0);
+  const count = () => [...cart.values()].reduce((s, q) => s + q, 0);
+  const mode = () => (document.querySelector('input[name="mode"]:checked') || {}).value || 'livraison';
+
+  function renderCards() {
+    document.querySelectorAll('[data-card]').forEach(el => {
+      const q = cart.get(el.dataset.card) || 0;
+      el.classList.toggle('in', q > 0);
+      $('.add', el).hidden = q > 0;
+      $('.step', el).hidden = q === 0;
+      $('output', el).textContent = q;
+    });
+  }
+  function renderLines() {
+    const rows = [...cart].map(([id, q]) => {
+      const p = catalog.get(id);
+      return `<li class="line">
+        <div class="line-info"><strong>${p.label}</strong><span>${money(p.price)} l’unité</span></div>
+        <span class="line-total">${money(p.price * q)}</span>
+        <div class="step small"><button type="button" data-dec="${id}" aria-label="Retirer un ${p.label}">−</button><output>${q}</output><button type="button" data-inc="${id}" aria-label="Ajouter un ${p.label}">+</button></div>
+      </li>`;
+    }).join('');
+    $('#lines').innerHTML = rows || '<li class="empty">Ta commande est vide. Ferme cette fenêtre et choisis tes plats.</li>';
+  }
+
+  /* ---------- Message WhatsApp ---------- */
+  function buildMessage() {
+    const name = $('#name').value.trim(), phone = $('#phone').value.trim();
+    const addr = $('#addr').value.trim(), note = $('#note').value.trim();
+    const liv = mode() === 'livraison';
+    const lines = [...cart].map(([id, q]) => { const p = catalog.get(id); return `• ${q} x ${p.label} (${money(p.price * q)})`; });
+    const out = ['*Nouvelle commande MacRoy*', '', '*Commande*', ...lines];
+    if ([...cart.keys()].some(id => catalog.get(id).food)) out.push('_Tout avec frites + sauce_');
+    out.push('', `*Total produits : ${money(total())}*`);
+    if (liv) out.push('Livraison : frais à confirmer selon la zone');
+    out.push('', '*Client*', `Nom : ${name || '-'}`, `Téléphone : ${phone || '-'}`, `Mode : ${liv ? 'Livraison' : 'À emporter'}`);
+    if (liv) {
+      out.push(`Adresse : ${addr || '-'}`);
+      if (coords) out.push(`Position : https://maps.google.com/?q=${coords.lat},${coords.lng}`);
+    }
+    if (note) out.push(`Remarques : ${note}`);
+    return out.join('\n');
+  }
+  const waURL = () => 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(buildMessage());
+
+  /* ---------- Validation ---------- */
+  const normPhone = v => { let d = v.replace(/\D/g, ''); if (d.startsWith('00212')) d = '0' + d.slice(5); else if (d.startsWith('212')) d = '0' + d.slice(3); return d; };
+  function validate() {
+    const e = {};
+    if (!cart.size) e.cart = 'Ajoute au moins un plat.';
+    if ($('#name').value.trim().length < 2) e.name = 'Écris ton prénom ou ton nom.';
+    if (!/^0[5-7]\d{8}$/.test(normPhone($('#phone').value))) e.phone = 'Numéro invalide. Exemple : 06 12 34 56 78.';
+    if (mode() === 'livraison' && !$('#addr').value.trim() && !coords) e.addr = 'Écris ton adresse ou un repère, ou partage ta position.';
+    return e;
+  }
+  function showErrors(e) {
+    [['name', 'name'], ['phone', 'phone'], ['addr', 'addr']].forEach(([k, id]) => {
+      $('#e-' + k).textContent = e[k] || '';
+      $('#' + id).setAttribute('aria-invalid', e[k] ? 'true' : 'false');
+    });
+    const first = ['name', 'phone', 'addr'].find(k => e[k]);
+    if (first) $('#' + first).focus();
+    $('#status').textContent = e.cart || '';
+  }
+
+  /* ---------- Mise à jour globale ---------- */
+  function update(bump) {
+    renderCards(); renderLines();
+    const n = count();
+    $('#bar').hidden = n === 0;
+    $('#barCount').textContent = n;
+    $('#barTotal').textContent = money(total());
+    $('#sumTotal').textContent = money(total());
+    $('#addrBox').hidden = mode() !== 'livraison';
+    $('#feeNote').hidden = mode() !== 'livraison';
+    $('#preview').textContent = buildMessage();
+    const send = $('#sendBtn');
+    send.href = n ? waURL() : '#';
+    send.setAttribute('aria-disabled', n ? 'false' : 'true');
+    if (bump && n) { const b = $('#bar'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); }
+    if (!n && $('#sheet').open) { /* panier vidé : on laisse la fenêtre ouverte avec l'état vide */ }
+    save();
+  }
+
+  /* ---------- Fenêtre de commande ---------- */
+  const sheet = $('#sheet');
+  $('#bar').addEventListener('click', () => { update(false); if (sheet.showModal) sheet.showModal(); else sheet.setAttribute('open', ''); document.body.style.overflow = 'hidden'; });
+  const closeSheet = () => { if (sheet.close) sheet.close(); else sheet.removeAttribute('open'); document.body.style.overflow = ''; };
+  $('#closeSheet').addEventListener('click', closeSheet);
+  sheet.addEventListener('close', () => { document.body.style.overflow = ''; });
+  sheet.addEventListener('click', e => { if (e.target === sheet) closeSheet(); });
+  $('#form').addEventListener('input', () => update(false));
+  $('#form').addEventListener('change', () => update(false));
+  $('#form').addEventListener('submit', e => e.preventDefault());
+
+  $('#sendBtn').addEventListener('click', e => {
+    const errs = validate();
+    if (Object.keys(errs).length) { e.preventDefault(); showErrors(errs); return; }
+    showErrors({});
+    $('#status').textContent = 'WhatsApp s’ouvre avec ton message. Appuie sur Envoyer pour confirmer ta commande.';
+  });
+  $('#copyBtn').addEventListener('click', async () => {
+    const errs = validate();
+    if (Object.keys(errs).length) { showErrors(errs); return; }
+    showErrors({});
+    try { await navigator.clipboard.writeText(buildMessage()); $('#status').textContent = 'Message copié. Colle-le dans WhatsApp.'; }
+    catch (_) { document.querySelector('details.prev').open = true; $('#status').textContent = 'Copie impossible ici. Copie le texte de l’aperçu.'; }
+  });
+
+  $('#locBtn').addEventListener('click', () => {
+    const st = $('#locStatus'); st.className = 'loc-status';
+    if (!navigator.geolocation) { st.textContent = 'Position indisponible. Écris ton adresse.'; return; }
+    st.textContent = 'Recherche de ta position…';
+    try {
+      navigator.geolocation.getCurrentPosition(
+        p => { coords = { lat: p.coords.latitude.toFixed(5), lng: p.coords.longitude.toFixed(5) }; st.textContent = 'Position ajoutée ✓'; st.className = 'loc-status ok'; update(false); },
+        () => { coords = null; st.textContent = 'Position refusée. Écris ton adresse.'; },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
+    } catch (_) { st.textContent = 'Position indisponible. Écris ton adresse.'; }
+  });
+
+  /* ---------- Sauvegarde locale (confort) ---------- */
+  function save() {
+    try {
+      localStorage.setItem(CONFIG.storeKey, JSON.stringify({ cart: [...cart], name: $('#name').value, phone: $('#phone').value,
+        mode: mode(), addr: $('#addr').value, note: $('#note').value }));
+    } catch (_) {}
+  }
+  function load() {
+    try {
+      const d = JSON.parse(localStorage.getItem(CONFIG.storeKey) || 'null'); if (!d) return;
+      (d.cart || []).forEach(([id, q]) => { if (catalog.has(id) && q > 0) cart.set(id, Math.min(50, q)); });
+      $('#name').value = d.name || ''; $('#phone').value = d.phone || ''; $('#addr').value = d.addr || ''; $('#note').value = d.note || '';
+      const r = document.querySelector(`input[name="mode"][value="${d.mode}"]`); if (r) r.checked = true;
+    } catch (_) {}
+  }
+
+  const hl = document.querySelector('.hero .logo'); if (hl) $('#footLogo').src = hl.src;
+  load();
+  if (new Date() >= new Date(CONFIG.openingISO)) $('#openBanner').hidden = true;
+  const first = document.querySelector('.pill'); if (first) first.classList.add('on');
+  update(false);
+})();
+</script>
+</body>
+</html>

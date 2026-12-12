@@ -140,7 +140,7 @@ button{cursor:pointer;border:0;background:none}
   <div class="wrap">
     <ul>
       <li><strong>Tout avec frites + sauce</strong><span>Mac, tacos, sandwichs et paninis sont servis avec frites et sauce.</span></li>
-      <li><strong>Livraison disponible</strong><span>Service payant. Les frais sont confirmés avec toi sur WhatsApp.</span></li>
+      <li><strong>Livraison disponible</strong><span>Frais de livraison : <b data-fee>10 DH</b> par commande.</span></li>
       <li><strong>Commande sur WhatsApp</strong><span>On reçoit ton panier avec ton nom, ton numéro et ta position.</span></li>
     </ul>
   </div>
@@ -198,7 +198,7 @@ button{cursor:pointer;border:0;background:none}
     <div>
       <p><strong style="color:var(--cream)">MacRoy Mac &amp; Cheese · Laâyoune</strong></p>
       <p>WhatsApp : <a href="https://wa.me/212720041477" target="_blank" rel="noopener">07 20 04 14 77</a> · Instagram : <a href="https://www.instagram.com/mac_roy_laayoune/" target="_blank" rel="noopener">@mac_roy_laayoune</a></p>
-      <p>Prix en dirhams (DH). Livraison payante, frais selon la zone.</p>
+      <p>Prix en dirhams (DH). Livraison : <span data-fee>10 DH</span> par commande.</p>
     </div>
   </div>
 </footer>
@@ -239,6 +239,7 @@ img.thumb{border-bottom:0}
 .empty{padding:22px 0;color:var(--muted)}
 .sum{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0 4px;font:600 1.1rem var(--font-display)}
 .sum b{font-size:1.5rem;color:var(--cheese)}
+.sub{display:flex;justify-content:space-between;padding:8px 0 0;color:var(--muted);font-size:.95rem}
 .fee{margin:0 0 6px;color:var(--muted);font-size:.88rem}
 form{display:grid;gap:16px;margin-top:18px}
 fieldset{border:0;margin:0;padding:0;min-width:0}
@@ -278,15 +279,17 @@ details.prev pre{white-space:pre-wrap;word-break:break-word;margin:10px 0 0;font
   </div>
   <div class="sheet-body">
     <ul class="lines" id="lines"></ul>
-    <div class="sum"><span>Total produits</span><b id="sumTotal">0 DH</b></div>
-    <p class="fee" id="feeNote">Livraison payante : les frais dépendent de ta zone et sont confirmés sur WhatsApp.</p>
+    <div class="sub"><span>Sous-total</span><span id="subTotal">0 DH</span></div>
+    <div class="sub" id="feeRow"><span>Livraison</span><span id="feeAmt">0 DH</span></div>
+    <p class="fee" id="feeNote" hidden></p>
+    <div class="sum"><span>Total</span><b id="sumTotal">0 DH</b></div>
 
     <form id="form" novalidate>
       <fieldset>
         <legend>Comment veux-tu être servi ?</legend>
         <div class="seg">
           <input type="radio" name="mode" id="m-liv" value="livraison" checked><label for="m-liv">Livraison</label>
-          <input type="radio" name="mode" id="m-emp" value="emporter"><label for="m-emp">À emporter</label>
+          <input type="radio" name="mode" id="m-emp" value="emporter"><label for="m-emp">À emporter / sur place</label>
         </div>
       </fieldset>
 
@@ -351,6 +354,8 @@ dialog.lb .x{position:absolute;top:-52px;right:0;background:#111111;color:var(--
     whatsapp: '212720041477',                 // numéro WhatsApp au format international, sans + (07 20 04 14 77 -> 212720041477)
     openingISO: '2026-12-19T00:00:00',  // la bannière d'ouverture disparaît à cette date
     currency: 'DH',
+    deliveryFee: 10,                    // frais de livraison fixes, ajoutés une fois par commande
+    deliveryNote: '',                   // petite note grise sous les frais (vide = cachée)
     storeKey: 'macroy.menu.v1'
   };
 
@@ -455,6 +460,8 @@ dialog.lb .x{position:absolute;top:-52px;right:0;background:#111111;color:var(--
   const total = () => [...cart].reduce((s, [id, q]) => s + catalog.get(id).price * q, 0);
   const count = () => [...cart.values()].reduce((s, q) => s + q, 0);
   const mode = () => (document.querySelector('input[name="mode"]:checked') || {}).value || 'livraison';
+  const fee = () => cart.size && mode() === 'livraison' ? CONFIG.deliveryFee : 0;
+  const grand = () => total() + fee();
 
   function renderCards() {
     document.querySelectorAll('[data-card]').forEach(el => {
@@ -486,9 +493,10 @@ dialog.lb .x{position:absolute;top:-52px;right:0;background:#111111;color:var(--
     const lines = [...cart].map(([id, q]) => { const p = catalog.get(id); return `• ${q} x ${p.label} (${money(p.price * q)})`; });
     const out = ['*Nouvelle commande MacRoy*', '', '*Commande*', ...lines];
     if ([...cart.keys()].some(id => catalog.get(id).food)) out.push('_Tout avec frites + sauce_');
-    out.push('', `*Total produits : ${money(total())}*`);
-    if (liv) out.push('Livraison : frais à confirmer selon la zone');
-    out.push('', '*Client*', `Nom : ${name || '-'}`, `Téléphone : ${phone || '-'}`, `Mode : ${liv ? 'Livraison' : 'À emporter'}`);
+    out.push('', `Sous-total : ${money(total())}`);
+    if (liv) out.push(`Livraison : ${money(CONFIG.deliveryFee)}`);
+    out.push(`*Total : ${money(grand())}*`);
+    out.push('', '*Client*', `Nom : ${name || '-'}`, `Téléphone : ${phone || '-'}`, `Mode : ${liv ? 'Livraison' : 'À emporter / sur place'}`);
     if (liv) {
       out.push(`Adresse : ${addr || '-'}`);
       if (coords) out.push(`Position : https://maps.google.com/?q=${coords.lat},${coords.lng}`);
@@ -524,10 +532,15 @@ dialog.lb .x{position:absolute;top:-52px;right:0;background:#111111;color:var(--
     const n = count();
     $('#bar').hidden = n === 0;
     $('#barCount').textContent = n;
-    $('#barTotal').textContent = money(total());
-    $('#sumTotal').textContent = money(total());
+    $('#barTotal').textContent = money(grand());
+    $('#subTotal').textContent = money(total());
+    $('#feeAmt').textContent = money(CONFIG.deliveryFee);
+    $('#sumTotal').textContent = money(grand());
     $('#addrBox').hidden = mode() !== 'livraison';
-    $('#feeNote').hidden = mode() !== 'livraison';
+    $('#feeRow').hidden = !fee();
+    $('#feeNote').textContent = CONFIG.deliveryNote;
+    $('#feeNote').hidden = !fee() || !CONFIG.deliveryNote;
+    $('#sendBtn').hidden = $('#copyBtn').hidden = n === 0;
     $('#preview').textContent = buildMessage();
     const send = $('#sendBtn');
     send.href = n ? waURL() : '#';
@@ -604,6 +617,7 @@ dialog.lb .x{position:absolute;top:-52px;right:0;background:#111111;color:var(--
   }
 
   const hl = document.querySelector('.hero .logo'); if (hl) $('#footLogo').src = hl.src;
+  document.querySelectorAll("[data-fee]").forEach(el => el.textContent = money(CONFIG.deliveryFee));
   load();
   if (new Date() >= new Date(CONFIG.openingISO)) $('#openBanner').hidden = true;
   const first = document.querySelector('.pill'); if (first) first.classList.add('on');

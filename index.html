@@ -61,6 +61,11 @@ button{cursor:pointer;border:0;background:none}
     <path d="M20 20l-7 26M33 20l-7 26M46 20l-7 26" stroke="#0d0d0c" stroke-width="3" stroke-linecap="round" opacity=".55"/>
     <path d="M47 46v8" stroke="var(--cream)" stroke-width="5" stroke-linecap="round"/>
   </symbol>
+  <symbol id="ic-frites" viewBox="0 0 64 64">
+    <path d="M22 30V8M29 30V5M36 30V7M43 30V10" stroke="var(--cheese)" stroke-width="5" stroke-linecap="round"/>
+    <path d="M14 26h36l-5 31a3 3 0 0 1-3 2H22a3 3 0 0 1-3-2z" fill="var(--cheddar)"/>
+    <path d="M18 34q4-4 7 0t7 0 7 0 7 0" fill="none" stroke="var(--cream)" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
   <symbol id="ic-drink" viewBox="0 0 64 64">
     <path d="M38 16l7-11" stroke="var(--cheese)" stroke-width="4" stroke-linecap="round"/>
     <path d="M17 15h30l-4 40a3 3 0 0 1-3 3H24a3 3 0 0 1-3-3z" fill="#b5123f"/>
@@ -162,6 +167,10 @@ button{cursor:pointer;border:0;background:none}
 .card{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:132px;padding:16px;border-radius:20px;background:var(--panel);border:1px solid var(--line);transition:border-color .2s,transform .2s,background .2s}
 .card:hover{transform:translateY(-2px);border-color:#4a4537}
 .card.in{border-color:var(--cheese);background:#201e18}
+.ph{display:block;width:100%;aspect-ratio:1/1;border-radius:14px;overflow:hidden;background:#111111;padding:0;cursor:zoom-in}
+.ph img{display:block;width:100%;height:100%;object-fit:cover}
+.ph.soon{position:relative;cursor:default;display:grid;place-items:center;color:#FFC20E;font:600 1.15rem var(--font-display)}
+.ph.soon svg{position:absolute;left:0;bottom:0;width:100%;height:22%}
 .card-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .card h3{font-size:1.2rem;font-weight:600;line-height:1.15}
 .price{font:600 1.1rem var(--font-display);color:var(--cheese);white-space:nowrap}
@@ -219,11 +228,14 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(4px)}
 .x{width:40px;height:40px;border-radius:50%;background:var(--panel);font-size:1.3rem;line-height:1}
 .sheet-body{overflow-y:auto;padding:6px 22px 24px;overscroll-behavior:contain}
 .lines{list-style:none;margin:0;padding:0}
-.line{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.line{display:grid;grid-template-columns:56px 1fr auto;gap:8px 12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.thumb{grid-column:1;grid-row:1/3;width:56px;height:56px;border-radius:12px;object-fit:cover;background:#111111;border-bottom:4px solid #FFC20E}
+img.thumb{border-bottom:0}
+.line-info{grid-column:2}
 .line-info strong{display:block;font:600 1.02rem var(--font-display);line-height:1.2}
 .line-info span{color:var(--muted);font-size:.85rem}
-.line .step{grid-column:1;justify-self:start;width:128px}
-.line-total{grid-column:2;grid-row:1/3;font:600 1.05rem var(--font-display);color:var(--cheese);align-self:center}
+.line .step{grid-column:2;justify-self:start;width:128px}
+.line-total{grid-column:3;grid-row:1/3;font:600 1.05rem var(--font-display);color:var(--cheese);align-self:center}
 .empty{padding:22px 0;color:var(--muted)}
 .sum{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0 4px;font:600 1.1rem var(--font-display)}
 .sum b{font-size:1.5rem;color:var(--cheese)}
@@ -319,6 +331,17 @@ details.prev pre{white-space:pre-wrap;word-break:break-word;margin:10px 0 0;font
   </div>
 </dialog>
 
+<style>
+dialog.lb{padding:0;border:0;background:transparent;width:min(92vw,800px);max-width:none;overflow:visible}
+dialog.lb::backdrop{background:rgba(0,0,0,.88)}
+dialog.lb img{display:block;width:100%;height:auto;aspect-ratio:1/1;border-radius:20px;background:#111111}
+dialog.lb .x{position:absolute;top:-52px;right:0;background:#111111;color:var(--cream)}
+</style>
+<dialog class="lb" id="lb" aria-label="Photo du plat">
+  <button class="x" type="button" id="lbClose" aria-label="Fermer la photo">×</button>
+  <img id="lbImg" alt="" width="800" height="800">
+</dialog>
+
 <noscript><p style="padding:24px;text-align:center">Ce menu a besoin de JavaScript pour fonctionner. Écris-nous directement sur WhatsApp : 07 20 04 14 77.</p></noscript>
 
 <script>
@@ -333,17 +356,30 @@ details.prev pre{white-space:pre-wrap;word-break:break-word;margin:10px 0 0;font
 
   /* ---------- Menu (prix confirmés par le client) ---------- */
   const MENU = [
+    // item = [nom, prix, description, img (photo 800 px ou null = « Photo bientôt »)]
     { id:'mac', title:'Mac N’Cheese', icon:'ic-mac', note:'Servi avec frites + sauce',
-      items:[['Normal',25],['Spicy',28],['Crispy',30],['Cordon bleu',30],['Viande hachée',35],['Merguez',35]] },
+      items:[['Normal',25,'','images/menu/mac-normal.webp'],['Spicy',28,'','images/menu/mac-spicy.webp'],['Crispy',30,'','images/menu/mac-crispy.webp'],
+        ['Cordon bleu',30,'','images/menu/mac-cordon-bleu.webp'],['Viande hachée',35,'','images/menu/mac-viande-hachee.webp'],['Merguez',35,'','images/menu/mac-merguez.webp']] },
     { id:'tacos', title:'Tacos N’Cheese', icon:'ic-tacos', note:'Servi avec frites + sauce',
-      items:[['Crispy',30],['Spicy',35],['Viande hachée',35],['Merguez',35],['Cordon bleu',35],['Mix',45]] },
+      items:[['Crispy',30,'','images/menu/tacos-crispy.webp'],['Spicy',35,'','images/menu/tacos-spicy.webp'],['Viande hachée',35,'','images/menu/tacos-viande-hachee.webp'],
+        ['Merguez',35,'',null],['Cordon bleu',35,'','images/menu/tacos-cordon-bleu.webp'],['Mix',45,'',null]] },
     { id:'sandwich', title:'Sandwich', icon:'ic-sandwich', note:'Servi avec frites + sauce',
-      items:[['Crispy',15],['Spicy',15],['Thon',15],['Kafta',22],['Merguez',22],['Cordon bleu',25],['Mix',30]] },
+      items:[['Crispy',15,'','images/menu/sandwich-crispy.webp'],['Spicy',15,'','images/menu/sandwich-spicy.webp'],['Thon',15,'','images/menu/sandwich-thon.webp'],
+        ['Kafta',22,'','images/menu/sandwich-kafta.webp'],['Merguez',22,'','images/menu/sandwich-merguez.webp'],['Cordon bleu',25,'','images/menu/sandwich-cordon-bleu.webp'],
+        ['Mix',30,'','images/menu/sandwich-mix.webp']] },
     { id:'panini', title:'Panini N’Cheese', icon:'ic-panini', note:'Servi avec frites + sauce',
-      items:[['Crispy poulet',22],['Spicy',22],['Thon',22],['Viande hachée',25],['Merguez',25],['Cordon bleu',25],['Mix',30]] },
+      items:[['Crispy poulet',22,'','images/menu/panini-crispy-poulet.webp'],['Spicy',22,'','images/menu/panini-spicy.webp'],['Thon',22,'','images/menu/panini-thon.webp'],
+        ['Viande hachée',25,'','images/menu/panini-viande-hachee.webp'],['Merguez',25,'','images/menu/panini-merguez.webp'],['Cordon bleu',25,'','images/menu/panini-cordon-bleu.webp'],
+        ['Mix',30,'','images/menu/panini-mix.webp']] },
+    { id:'frites', title:'Frites N’Cheese', icon:'ic-frites', note:'',
+      items:[['Normal',19,'','images/menu/frites-normal.webp'],['Spicy',22,'','images/menu/frites-spicy.webp'],['Crispy',30,'','images/menu/frites-crispy.webp'],
+        ['Viande hachée',30,'','images/menu/frites-viande-hachee.webp'],['Merguez',30,'','images/menu/frites-merguez.webp'],['Cordon bleu',30,'','images/menu/frites-cordon-bleu.webp']] },
     { id:'boisson', title:'Boisson', icon:'ic-drink', note:'', solo:true,
-      items:[['Bissap naturel',15,'Menthe et citron']] }
+      items:[['Bissap naturel',15,'Menthe et citron','images/menu/bissap-naturel.webp']] }
   ];
+  const thumb = src => src && src.replace('images/menu/', 'images/menu/thumb/');
+  // Placeholder de marque : fond noir, vague jaune, « Photo bientôt ». Jamais la photo d'un autre produit.
+  const SOON = '<svg viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12C12 4 25 18 38 11S62 3 75 11s18 6 25 2V20H0z" fill="#FFC20E"/></svg>';
 
   const $ = (s, r = document) => r.querySelector(s);
   const money = n => n + ' ' + CONFIG.currency;
@@ -353,13 +389,20 @@ details.prev pre{white-space:pre-wrap;word-break:break-word;margin:10px 0 0;font
 
   MENU.forEach(cat => cat.items.forEach((it, i) => {
     catalog.set(cat.id + '-' + i, { id: cat.id + '-' + i, name: it[0], price: it[1],
-      label: cat.solo ? it[0] : cat.title + ' ' + it[0], food: !cat.solo });
+      label: cat.solo ? it[0] : cat.title + ' ' + it[0], food: !cat.solo, img: it[3] });
   }));
 
   /* ---------- Rendu du menu ---------- */
+  let shown = 0; // les 4 premières photos en eager, le reste en lazy
+  const photo = (cat, it) => {
+    const alt = `${cat.title} ${it[0]} MacRoy`;
+    if (!it[3]) return `<div class="ph soon" role="img" aria-label="${alt} : photo bientôt"><span>Photo bientôt</span>${SOON}</div>`;
+    return `<button type="button" class="ph" data-zoom="${it[3]}" aria-label="Agrandir la photo : ${alt}"><img src="${it[3]}" alt="${alt}" width="800" height="800" loading="${shown++ < 4 ? 'eager' : 'lazy'}" decoding="async"></button>`;
+  };
   const card = (cat, it, i) => {
     const id = cat.id + '-' + i;
     return `<article class="card" data-card="${id}">
+      ${photo(cat, it)}
       <div class="card-top"><h3>${it[0]}</h3><span class="price">${money(it[1])}</span></div>
       ${it[2] ? `<p class="desc">${it[2]}</p>` : ''}
       <div>
@@ -426,6 +469,7 @@ details.prev pre{white-space:pre-wrap;word-break:break-word;margin:10px 0 0;font
     const rows = [...cart].map(([id, q]) => {
       const p = catalog.get(id);
       return `<li class="line">
+        ${p.img ? `<img class="thumb" src="${thumb(p.img)}" alt="" width="160" height="160" decoding="async">` : '<span class="thumb soon" aria-hidden="true"></span>'}
         <div class="line-info"><strong>${p.label}</strong><span>${money(p.price)} l’unité</span></div>
         <span class="line-total">${money(p.price * q)}</span>
         <div class="step small"><button type="button" data-dec="${id}" aria-label="Retirer un ${p.label}">−</button><output>${q}</output><button type="button" data-inc="${id}" aria-label="Ajouter un ${p.label}">+</button></div>
@@ -529,6 +573,19 @@ details.prev pre{white-space:pre-wrap;word-break:break-word;margin:10px 0 0;font
         { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
     } catch (_) { st.textContent = 'Position indisponible. Écris ton adresse.'; }
   });
+
+  /* ---------- Lightbox photo : ferme avec X, clic dehors, Échap ou bouton retour ---------- */
+  const lb = $('#lb');
+  $('#menu').addEventListener('click', e => {
+    const b = e.target.closest('[data-zoom]'); if (!b) return;
+    const img = $('img', b);
+    $('#lbImg').src = b.dataset.zoom; $('#lbImg').alt = img.alt;
+    lb.showModal(); history.pushState({ lb: 1 }, '');
+  });
+  $('#lbClose').addEventListener('click', () => lb.close());
+  lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+  lb.addEventListener('close', () => { if (history.state && history.state.lb) history.back(); });
+  addEventListener('popstate', () => { if (lb.open) lb.close(); });
 
   /* ---------- Sauvegarde locale (confort) ---------- */
   function save() {

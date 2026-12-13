@@ -66,6 +66,26 @@ button{cursor:pointer;border:0;background:none}
     <path d="M14 26h36l-5 31a3 3 0 0 1-3 2H22a3 3 0 0 1-3-2z" fill="var(--cheddar)"/>
     <path d="M18 34q4-4 7 0t7 0 7 0 7 0" fill="none" stroke="var(--cream)" stroke-width="3" stroke-linecap="round"/>
   </symbol>
+  <symbol id="ic-wrap" viewBox="0 0 64 64">
+    <path d="M14 50L40 8a10 10 0 0 1 16 10L24 58z" fill="var(--cheese)"/>
+    <path d="M40 8a10 10 0 0 1 16 10q-6 3-10-1t-6-9z" fill="var(--cheddar)"/>
+    <path d="M22 44l22-24" stroke="var(--cream)" stroke-width="3" stroke-linecap="round"/>
+    <path d="M10 48l16 12" stroke="var(--cream)" stroke-width="6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="ic-burger" viewBox="0 0 64 64">
+    <path d="M8 28a24 18 0 0 1 48 0z" fill="var(--cheese)"/>
+    <circle cx="24" cy="18" r="1.8" fill="var(--cream)"/><circle cx="33" cy="14" r="1.8" fill="var(--cream)"/><circle cx="42" cy="19" r="1.8" fill="var(--cream)"/>
+    <path d="M6 33h52l-8 7-6-5-6 5-6-5-6 5-6-5-6 5z" fill="var(--cheddar)"/>
+    <rect x="7" y="40" width="50" height="7" rx="3.5" fill="var(--cream)"/>
+    <path d="M8 50h48v2a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6z" fill="var(--cheese)"/>
+  </symbol>
+  <symbol id="ic-wings" viewBox="0 0 64 64">
+    <path d="M30 34c-6-14 2-26 14-26s18 10 12 22c-4 8-14 10-26 4z" fill="var(--cheese)"/>
+    <path d="M38 16q8 0 10 8" fill="none" stroke="var(--cream)" stroke-width="3" stroke-linecap="round"/>
+    <path d="M30 34L14 50" stroke="var(--cream)" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="11" cy="49" r="4.5" fill="var(--cream)"/><circle cx="15" cy="54" r="4.5" fill="var(--cream)"/>
+    <path d="M36 30q6 3 12-2" fill="none" stroke="var(--cheddar)" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
   <symbol id="ic-drink" viewBox="0 0 64 64">
     <path d="M38 16l7-11" stroke="var(--cheese)" stroke-width="4" stroke-linecap="round"/>
     <path d="M17 15h30l-4 40a3 3 0 0 1-3 3H24a3 3 0 0 1-3-3z" fill="#b5123f"/>
@@ -367,7 +387,7 @@ dialog.lb .x{position:absolute;top:-52px;right:0;background:#111111;color:var(--
         ['Cordon bleu',30,'','images/menu/mac-cordon-bleu.webp'],['Viande hachée',35,'','images/menu/mac-viande-hachee.webp'],['Merguez',35,'','images/menu/mac-merguez.webp']] },
     { id:'tacos', title:'Tacos N’Cheese', icon:'ic-tacos', note:'Servi avec frites + sauce',
       items:[['Crispy',30,'','images/menu/tacos-crispy.webp'],['Spicy',35,'','images/menu/tacos-spicy.webp'],['Viande hachée',35,'','images/menu/tacos-viande-hachee.webp'],
-        ['Merguez',35,'',null],['Cordon bleu',35,'','images/menu/tacos-cordon-bleu.webp'],['Mix',45,'',null]] },
+        ['Merguez',35,'',null],['Cordon bleu',35,'','images/menu/tacos-cordon-bleu.webp'],['Mix',45,'','images/menu/tacos-mix.webp']] },
     { id:'sandwich', title:'Sandwich', icon:'ic-sandwich', note:'Servi avec frites + sauce',
       items:[['Crispy',15,'','images/menu/sandwich-crispy.webp'],['Spicy',15,'','images/menu/sandwich-spicy.webp'],['Thon',15,'','images/menu/sandwich-thon.webp'],
         ['Kafta',22,'','images/menu/sandwich-kafta.webp'],['Merguez',22,'','images/menu/sandwich-merguez.webp'],['Cordon bleu',25,'','images/menu/sandwich-cordon-bleu.webp'],
@@ -379,6 +399,17 @@ dialog.lb .x{position:absolute;top:-52px;right:0;background:#111111;color:var(--
     { id:'frites', title:'Frites N’Cheese', icon:'ic-frites', note:'',
       items:[['Normal',19,'','images/menu/frites-normal.webp'],['Spicy',22,'','images/menu/frites-spicy.webp'],['Crispy',30,'','images/menu/frites-crispy.webp'],
         ['Viande hachée',30,'','images/menu/frites-viande-hachee.webp'],['Merguez',30,'','images/menu/frites-merguez.webp'],['Cordon bleu',30,'','images/menu/frites-cordon-bleu.webp']] },
+    // full:true = le nom de l'article est déjà complet (panier / WhatsApp : « Wrap Thon », pas « Wraps Wrap Thon »)
+    { id:'wraps', title:'Wraps', icon:'ic-wrap', note:'', full:true,
+      items:[['Wrap Shawarma',30,'','images/menu/wrap-shawarma.webp'],['Wrap Crispy',30,'','images/menu/wrap-crispy.webp'],
+        ['Wrap Thon',30,'','images/menu/wrap-thon.webp'],['Wrap Kafta',45,'','images/menu/wrap-kafta.webp']] },
+    { id:'burger-cheese', title:'Burger Cheese', icon:'ic-burger', note:'',
+      items:[['XL',45,'','images/menu/burger-cheese-xl.webp'],['XXL',60,'','images/menu/burger-cheese-xxl.webp']] },
+    { id:'burger-bigmac', title:'Burger Big Mac', icon:'ic-burger', note:'',
+      items:[['XL',45,'','images/menu/burger-bigmac-xl.webp'],['XXL',65,'','images/menu/burger-bigmac-xxl.webp']] },
+    { id:'wings', title:'Wings', icon:'ic-wings', note:'', full:true,
+      items:[['Wings caramélisés',15,'5 pièces + frites','images/menu/wings-caramelises.webp'],['Wings crispy',15,'5 pièces + frites','images/menu/wings-crispy.webp'],
+        ['Wings Mix',27,'','images/menu/wings-mix.webp']] },
     { id:'boisson', title:'Boisson', icon:'ic-drink', note:'', solo:true,
       items:[['Bissap naturel',15,'Menthe et citron','images/menu/bissap-naturel.webp']] }
   ];
@@ -394,7 +425,7 @@ dialog.lb .x{position:absolute;top:-52px;right:0;background:#111111;color:var(--
 
   MENU.forEach(cat => cat.items.forEach((it, i) => {
     catalog.set(cat.id + '-' + i, { id: cat.id + '-' + i, name: it[0], price: it[1],
-      label: cat.solo ? it[0] : cat.title + ' ' + it[0], food: !cat.solo, img: it[3] });
+      label: cat.solo || cat.full ? it[0] : cat.title + ' ' + it[0], food: !cat.solo, img: it[3] });
   }));
 
   /* ---------- Rendu du menu ---------- */
@@ -419,6 +450,12 @@ dialog.lb .x{position:absolute;top:-52px;right:0;background:#111111;color:var(--
         </div>
       </div></article>`;
   };
+  // Photo absente (404) → placeholder de marque, jamais d'image cassée. Un fichier ajouté plus tard s'affiche sans changer le code.
+  document.addEventListener('error', e => {
+    const img = e.target; if (img.tagName !== 'IMG') return;
+    if (img.classList.contains('thumb')) img.outerHTML = '<span class="thumb soon" aria-hidden="true"></span>';
+    else if (img.parentNode.matches('.ph')) img.parentNode.outerHTML = `<div class="ph soon" role="img" aria-label="${img.alt} : photo bientôt"><span>Photo bientôt</span>${SOON}</div>`;
+  }, true);
   $('#menu').innerHTML = MENU.map(cat => `
     <section class="cat" id="${cat.id}" aria-labelledby="h-${cat.id}">
       <header class="cat-head">

@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MacRoy Menu en ligne</title>
+<meta name="description" content="Menu en ligne de MacRoy à Laâyoune : Mac N’Cheese, tacos, sandwichs, wraps, burgers et wings. Commande sur WhatsApp.">
 <meta name="claude:search" content="Digital menu and ordering page for MacRoy Mac &amp; Cheese, a cheesy fast-food shop in Laâyoune. Visitors pick Mac N’Cheese, Tacos, Sandwich, Panini and Bissap, review a cart, fill in name, phone and location, then send the order as a WhatsApp message. Dark brand look with cheese-yellow accents, category tabs and a bottom cart bar. Also called a restaurant order form or online menu.">
 <meta name="theme-color" content="#0d0d0c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,6 +28,12 @@ button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
 :focus-visible{outline:3px solid var(--cheese);outline-offset:3px;border-radius:8px}
 .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+html[lang="ar"]{--font-display:'Cairo','Tajawal',system-ui,sans-serif;--font-body:'Cairo','Tajawal',system-ui,sans-serif}
+html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h1 em{font-style:normal}
+.price,.line-total,.bar .total,#subTotal,#feeAmt,#sumTotal,[data-fee]{unicode-bidi:isolate}
+.lang{position:absolute;top:12px;inset-inline-end:20px;z-index:2;display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;background:rgba(27,26,23,.85)}
+.lang button{padding:5px 11px;border-radius:999px;font:600 .85rem var(--font-body);color:var(--muted)}
+.lang button[aria-pressed="true"]{background:#FFC20E;color:#111}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -102,7 +109,7 @@ button{cursor:pointer;border:0;background:none}
 .open-banner b{font-family:var(--font-display);font-weight:600}
 </style>
 <div class="open-banner" id="openBanner" role="note">
-  <div class="wrap"><b>Ouverture le samedi 19 décembre à Laâyoune.</b><span>Les commandes sont traitées à partir de l’ouverture.</span></div>
+  <div class="wrap"><b data-i18n="banner1">Ouverture le samedi 19 décembre à Laâyoune.</b><span data-i18n="banner2">Les commandes sont traitées à partir de l’ouverture.</span></div>
 </div>
 
 <style>
@@ -113,7 +120,7 @@ button{cursor:pointer;border:0;background:none}
 .hero h1 em{color:var(--cheese);font-style:italic}
 .lead{max-width:34rem;color:var(--muted);font-size:1.05rem;margin:18px 0 22px}
 .steps{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
-.steps li{display:flex;align-items:center;gap:9px;padding:7px 14px 7px 8px;border:1px solid var(--line);border-radius:999px;background:rgba(27,26,23,.7);font-size:.92rem;font-weight:500}
+.steps li{display:flex;align-items:center;gap:9px;padding-block:7px;padding-inline:8px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(27,26,23,.7);font-size:.92rem;font-weight:500}
 .steps b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--cheese);color:#111;font:600 .85rem var(--font-display)}
 .wheel{justify-self:end;width:clamp(210px,36vw,430px);aspect-ratio:1;border-radius:50%;background:
   radial-gradient(circle at 30% 34%,#0d0d0c 0 8.5%,transparent 9%),
@@ -129,25 +136,28 @@ button{cursor:pointer;border:0;background:none}
 .band{background:var(--cheese);color:#111}
 .band ul{list-style:none;margin:0;padding:6px 0 26px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .band strong{display:block;font:600 1.1rem var(--font-display)}
-.band span{font-size:.92rem;line-height:1.35;display:block;margin-top:2px}
+.band li>span{font-size:.92rem;line-height:1.35;display:block;margin-top:2px}
 @media (max-width:760px){
-  .hero{padding-top:26px}
+  .hero{padding-top:58px}
   .hero .wrap{grid-template-columns:1fr}
-  .wheel{position:absolute;right:-80px;top:70px;width:230px;opacity:.4;z-index:0}
+  .wheel{position:absolute;inset-inline-end:-80px;top:70px;width:230px;opacity:.4;z-index:0}
   .hero .wrap>div:first-child{position:relative;z-index:1}
   .band ul{grid-template-columns:1fr;gap:12px}
 }
 </style>
 <header class="hero">
+  <div class="lang" role="group" data-i18n-aria="langAria" aria-label="Langue">
+    <button type="button" data-lang="fr" lang="fr">FR</button><button type="button" data-lang="ar" lang="ar">عربية</button><button type="button" data-lang="en" lang="en">EN</button>
+  </div>
   <div class="wrap">
     <div>
       <img class="logo" alt="MacRoy Mac &amp; Cheese" src="data:image/png;base64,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">
-      <h1>Choisis, commande, <em>savoure.</em></h1>
-      <p class="lead">Ajoute tes plats, indique ton nom et ta position, puis envoie ta commande sur WhatsApp. On s’occupe du reste.</p>
-      <ol class="steps" aria-label="Comment commander">
-        <li><b>1</b>Choisis tes plats</li>
-        <li><b>2</b>Remplis tes infos</li>
-        <li><b>3</b>Envoie sur WhatsApp</li>
+      <h1><span data-i18n="h1a">Choisis, commande,</span> <em data-i18n="h1b">savoure.</em></h1>
+      <p class="lead" data-i18n="lead">Ajoute tes plats, indique ton nom et ta position, puis envoie ta commande sur WhatsApp. On s’occupe du reste.</p>
+      <ol class="steps" data-i18n-aria="stepsAria" aria-label="Comment commander">
+        <li><b>1</b><span data-i18n="step1">Choisis tes plats</span></li>
+        <li><b>2</b><span data-i18n="step2">Remplis tes infos</span></li>
+        <li><b>3</b><span data-i18n="step3">Envoie sur WhatsApp</span></li>
       </ol>
     </div>
     <div class="wheel" aria-hidden="true"></div>
@@ -156,12 +166,12 @@ button{cursor:pointer;border:0;background:none}
 <div class="wave-wrap" aria-hidden="true">
   <svg class="wave" viewBox="0 0 1440 44" preserveAspectRatio="none"><path d="M0 26C150 -6 300 50 480 24S800 -4 980 24s290 18 460-4V44H0z" fill="#FFC20E"/></svg>
 </div>
-<section class="band" aria-label="Infos pratiques">
+<section class="band" data-i18n-aria="bandAria" aria-label="Infos pratiques">
   <div class="wrap">
     <ul>
-      <li><strong>Tout avec frites + sauce</strong><span>Mac, tacos, sandwichs et paninis sont servis avec frites et sauce.</span></li>
-      <li><strong>Livraison disponible</strong><span>Frais de livraison : <b data-fee>10 DH</b> par commande.</span></li>
-      <li><strong>Commande sur WhatsApp</strong><span>On reçoit ton panier avec ton nom, ton numéro et ta position.</span></li>
+      <li><strong data-i18n="b1t">Tout avec frites + sauce</strong><span data-i18n="b1d">Mac, tacos, sandwichs et paninis sont servis avec frites et sauce.</span></li>
+      <li><strong data-i18n="b2t">Livraison disponible</strong><span><span data-i18n="b2a">Frais de livraison :</span> <b data-fee>10 DH</b> <span data-i18n="perOrder">par commande.</span></span></li>
+      <li><strong data-i18n="b3t">Commande sur WhatsApp</strong><span data-i18n="b3d">On reçoit ton panier avec ton nom, ton numéro et ta position.</span></li>
     </ul>
   </div>
 </section>
@@ -170,12 +180,12 @@ button{cursor:pointer;border:0;background:none}
 .nav{position:sticky;top:0;z-index:20;background:rgba(13,13,12,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav-in{display:flex;gap:8px;overflow-x:auto;padding:12px 0;scrollbar-width:none}
 .nav-in::-webkit-scrollbar{display:none}
-.pill{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:7px 16px 7px 8px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--cream);font:500 .95rem var(--font-body);text-decoration:none;transition:background .2s,border-color .2s,color .2s}
+.pill{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding-block:7px;padding-inline:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--cream);font:500 .95rem var(--font-body);text-decoration:none;transition:background .2s,border-color .2s,color .2s}
 .pill svg{width:26px;height:26px}
 .pill:hover{border-color:var(--cheese)}
 .pill.on{background:var(--cheese);border-color:var(--cheese);color:#111}
 </style>
-<nav class="nav" aria-label="Catégories"><div class="wrap nav-in" id="nav"></div></nav>
+<nav class="nav" data-i18n-aria="navAria" aria-label="Catégories"><div class="wrap nav-in" id="nav"></div></nav>
 
 <style>
 .cat{padding:34px 0 8px;scroll-margin-top:70px}
@@ -190,7 +200,7 @@ button{cursor:pointer;border:0;background:none}
 .ph{display:block;width:100%;aspect-ratio:1/1;border-radius:14px;overflow:hidden;background:#111111;padding:0;cursor:zoom-in}
 .ph img{display:block;width:100%;height:100%;object-fit:cover}
 .ph.soon{position:relative;cursor:default;display:grid;place-items:center;color:#FFC20E;font:600 1.15rem var(--font-display)}
-.ph.soon svg{position:absolute;left:0;bottom:0;width:100%;height:22%}
+.ph.soon svg{position:absolute;inset-inline-start:0;bottom:0;width:100%;height:22%}
 .card-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .card h3{font-size:1.2rem;font-weight:600;line-height:1.15}
 .price{font:600 1.1rem var(--font-display);color:var(--cheese);white-space:nowrap}
@@ -203,7 +213,7 @@ button{cursor:pointer;border:0;background:none}
 .step output{min-width:2ch;text-align:center;font:600 1.1rem var(--font-display)}
 .step.small button{width:32px;height:32px;font-size:1.1rem}
 </style>
-<main class="wrap" id="menu" aria-label="Menu"></main>
+<main class="wrap" id="menu" data-i18n-aria="menuAria" aria-label="Menu"></main>
 
 <style>
 .foot{margin-top:56px;border-top:1px solid var(--line);padding:32px 0 20px;color:var(--muted);font-size:.92rem}
@@ -216,9 +226,9 @@ button{cursor:pointer;border:0;background:none}
   <div class="wrap">
     <img alt="MacRoy Mac &amp; Cheese" id="footLogo" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
     <div>
-      <p><strong style="color:var(--cream)">MacRoy Mac &amp; Cheese · Laâyoune</strong></p>
-      <p>WhatsApp : <a href="https://wa.me/212720041477" target="_blank" rel="noopener">07 20 04 14 77</a> · Instagram : <a href="https://www.instagram.com/mac_roy_laayoune/" target="_blank" rel="noopener">@mac_roy_laayoune</a></p>
-      <p>Prix en dirhams (DH). Livraison : <span data-fee>10 DH</span> par commande.</p>
+      <p><strong style="color:var(--cream)">MacRoy Mac &amp; Cheese · <span data-i18n="city">Laâyoune</span></strong></p>
+      <p>WhatsApp : <a href="https://wa.me/212720041477" target="_blank" rel="noopener" dir="ltr">07 20 04 14 77</a> · Instagram : <a href="https://www.instagram.com/mac_roy_laayoune/" target="_blank" rel="noopener" dir="ltr">@mac_roy_laayoune</a></p>
+      <p><span data-i18n="footPrice">Prix en dirhams (DH). Livraison :</span> <span data-fee>10 DH</span> <span data-i18n="perOrder">par commande.</span></p>
     </div>
   </div>
 </footer>
@@ -233,7 +243,7 @@ button{cursor:pointer;border:0;background:none}
 .bar .total{font:700 1.15rem var(--font-display)}
 </style>
 <button class="bar" id="bar" type="button" hidden aria-haspopup="dialog">
-  <span class="left"><span class="count" id="barCount">0</span>Voir ma commande</span>
+  <span class="left"><span class="count" id="barCount">0</span><span data-i18n="viewOrder">Voir ma commande</span></span>
   <span class="total" id="barTotal">0 DH</span>
 </button>
 
@@ -294,60 +304,60 @@ details.prev pre{white-space:pre-wrap;word-break:break-word;margin:10px 0 0;font
 </style>
 <dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
   <div class="sheet-head">
-    <h2 id="sheetTitle">Ma commande</h2>
-    <button class="x" type="button" id="closeSheet" aria-label="Fermer">×</button>
+    <h2 id="sheetTitle" data-i18n="sheetTitle">Ma commande</h2>
+    <button class="x" type="button" id="closeSheet" data-i18n-aria="close" aria-label="Fermer">×</button>
   </div>
   <div class="sheet-body">
     <ul class="lines" id="lines"></ul>
-    <div class="sub"><span>Sous-total</span><span id="subTotal">0 DH</span></div>
-    <div class="sub" id="feeRow"><span>Livraison</span><span id="feeAmt">0 DH</span></div>
+    <div class="sub"><span data-i18n="subtotal">Sous-total</span><span id="subTotal">0 DH</span></div>
+    <div class="sub" id="feeRow"><span data-i18n="delivery">Livraison</span><span id="feeAmt">0 DH</span></div>
     <p class="fee" id="feeNote" hidden></p>
-    <div class="sum"><span>Total</span><b id="sumTotal">0 DH</b></div>
+    <div class="sum"><span data-i18n="total">Total</span><b id="sumTotal">0 DH</b></div>
 
     <form id="form" novalidate>
       <fieldset>
-        <legend>Comment veux-tu être servi ?</legend>
+        <legend data-i18n="howServed">Comment veux-tu être servi ?</legend>
         <div class="seg">
-          <input type="radio" name="mode" id="m-liv" value="livraison" checked><label for="m-liv">Livraison</label>
-          <input type="radio" name="mode" id="m-emp" value="emporter"><label for="m-emp">À emporter / sur place</label>
+          <input type="radio" name="mode" id="m-liv" value="livraison" checked><label for="m-liv" data-i18n="delivery">Livraison</label>
+          <input type="radio" name="mode" id="m-emp" value="emporter"><label for="m-emp" data-i18n="takeaway">À emporter / sur place</label>
         </div>
       </fieldset>
 
       <div class="field">
-        <label class="lab" for="name">Ton nom</label>
-        <input id="name" name="name" type="text" autocomplete="name" placeholder="Ex : Sara" aria-describedby="e-name">
+        <label class="lab" for="name" data-i18n="nameLab">Ton nom</label>
+        <input id="name" name="name" type="text" autocomplete="name" data-i18n-ph="namePh" placeholder="Ex : Sara" aria-describedby="e-name">
         <p class="err" id="e-name" role="alert"></p>
       </div>
 
       <div class="field">
-        <label class="lab" for="phone">Ton numéro de téléphone</label>
-        <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78" aria-describedby="e-phone">
+        <label class="lab" for="phone" data-i18n="phoneLab">Ton numéro de téléphone</label>
+        <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="06 12 34 56 78" aria-describedby="e-phone">
         <p class="err" id="e-phone" role="alert"></p>
       </div>
 
       <div class="field" id="addrBox">
-        <label class="lab" for="addr">Ton adresse ou un repère</label>
-        <textarea id="addr" name="addr" placeholder="Quartier, rue, immeuble, repère connu…" aria-describedby="e-addr"></textarea>
+        <label class="lab" for="addr" data-i18n="addrLab">Ton adresse ou un repère</label>
+        <textarea id="addr" name="addr" data-i18n-ph="addrPh" placeholder="Quartier, rue, immeuble, repère connu…" aria-describedby="e-addr"></textarea>
         <div class="loc">
-          <button class="ghost" type="button" id="locBtn">📍 Partager ma position</button>
+          <button class="ghost" type="button" id="locBtn" data-i18n="locBtn">📍 Partager ma position</button>
           <span class="loc-status" id="locStatus" aria-live="polite"></span>
         </div>
         <p class="err" id="e-addr" role="alert"></p>
       </div>
 
       <div class="field">
-        <label class="lab" for="note">Remarques (facultatif)</label>
-        <textarea id="note" name="note" placeholder="Sauce, sans piment, étage…"></textarea>
+        <label class="lab" for="note" data-i18n="noteLab">Remarques (facultatif)</label>
+        <textarea id="note" name="note" data-i18n-ph="notePh" placeholder="Sauce, sans piment, étage…"></textarea>
       </div>
 
-      <details class="prev"><summary>Aperçu du message WhatsApp</summary><pre id="preview"></pre></details>
+      <details class="prev"><summary data-i18n="preview">Aperçu du message WhatsApp</summary><pre id="preview"></pre></details>
 
       <div class="row2">
         <a class="btn wa" id="sendBtn" href="#" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.4 15.1L2 22l5-1.6A9.9 9.9 0 1 0 12.04 2zm0 1.8a8.1 8.1 0 1 1-4.3 15l-.3-.2-2.9.9.9-2.8-.2-.3A8.1 8.1 0 0 1 12.04 3.8zM8.6 7.3c-.2 0-.5.1-.7.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.7-.4l-1.7-.8c-.2-.1-.5-.1-.7.2l-.8 1c-.1.2-.3.2-.6.1-.3-.1-1.2-.4-2.2-1.4-.8-.8-1.4-1.7-1.5-2-.2-.3 0-.4.1-.6l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4z"/></svg>
-          Envoyer sur WhatsApp
+          <span data-i18n="send">Envoyer sur WhatsApp</span>
         </a>
-        <button class="ghost" type="button" id="copyBtn">Copier le message</button>
+        <button class="ghost" type="button" id="copyBtn" data-i18n="copy">Copier le message</button>
         <p class="status" id="status" role="status"></p>
       </div>
     </form>
@@ -358,10 +368,10 @@ details.prev pre{white-space:pre-wrap;word-break:break-word;margin:10px 0 0;font
 dialog.lb{padding:0;border:0;background:transparent;width:min(92vw,800px);max-width:none;overflow:visible}
 dialog.lb::backdrop{background:rgba(0,0,0,.88)}
 dialog.lb img{display:block;width:100%;height:auto;aspect-ratio:1/1;border-radius:20px;background:#111111}
-dialog.lb .x{position:absolute;top:-52px;right:0;background:#111111;color:var(--cream)}
+dialog.lb .x{position:absolute;top:-52px;inset-inline-end:0;background:#111111;color:var(--cream)}
 </style>
-<dialog class="lb" id="lb" aria-label="Photo du plat">
-  <button class="x" type="button" id="lbClose" aria-label="Fermer la photo">×</button>
+<dialog class="lb" id="lb" data-i18n-aria="lbAria" aria-label="Photo du plat">
+  <button class="x" type="button" id="lbClose" data-i18n-aria="lbClose" aria-label="Fermer la photo">×</button>
   <img id="lbImg" alt="" width="800" height="800">
 </dialog>
 
@@ -376,7 +386,97 @@ dialog.lb .x{position:absolute;top:-52px;right:0;background:#111111;color:var(--
     currency: 'DH',
     deliveryFee: 10,                    // frais de livraison fixes, ajoutés une fois par commande
     deliveryNote: '',                   // petite note grise sous les frais (vide = cachée)
-    storeKey: 'macroy.menu.v1'
+    storeKey: 'macroy.menu.v1',
+    langKey: 'macroy.lang',
+    orderMessageLang: 'fr'              // langue du message WhatsApp reçu par l'équipe (fr, ar ou en)
+  };
+
+  /* ---------- Langues : fr (défaut), ar, en. Clé absente => français. ---------- */
+  const I18N = {
+    fr: {
+      title:'MacRoy Menu en ligne', desc:'Menu en ligne de MacRoy à Laâyoune : Mac N’Cheese, tacos, sandwichs, wraps, burgers et wings. Commande sur WhatsApp.',
+      langAria:'Langue', banner1:'Ouverture le samedi 19 décembre à Laâyoune.', banner2:'Les commandes sont traitées à partir de l’ouverture.',
+      h1a:'Choisis, commande,', h1b:'savoure.', lead:'Ajoute tes plats, indique ton nom et ta position, puis envoie ta commande sur WhatsApp. On s’occupe du reste.',
+      stepsAria:'Comment commander', step1:'Choisis tes plats', step2:'Remplis tes infos', step3:'Envoie sur WhatsApp',
+      bandAria:'Infos pratiques', b1t:'Tout avec frites + sauce', b1d:'Mac, tacos, sandwichs et paninis sont servis avec frites et sauce.',
+      b2t:'Livraison disponible', b2a:'Frais de livraison :', perOrder:'par commande.', b3t:'Commande sur WhatsApp', b3d:'On reçoit ton panier avec ton nom, ton numéro et ta position.',
+      navAria:'Catégories', menuAria:'Menu', city:'Laâyoune', footPrice:'Prix en dirhams (DH). Livraison :',
+      viewOrder:'Voir ma commande', sheetTitle:'Ma commande', close:'Fermer', subtotal:'Sous-total', delivery:'Livraison', total:'Total',
+      howServed:'Comment veux-tu être servi ?', takeaway:'À emporter / sur place', nameLab:'Ton nom', namePh:'Ex : Sara',
+      phoneLab:'Ton numéro de téléphone', addrLab:'Ton adresse ou un repère', addrPh:'Quartier, rue, immeuble, repère connu…', locBtn:'📍 Partager ma position',
+      noteLab:'Remarques (facultatif)', notePh:'Sauce, sans piment, étage…', preview:'Aperçu du message WhatsApp', send:'Envoyer sur WhatsApp', copy:'Copier le message',
+      lbAria:'Photo du plat', lbClose:'Fermer la photo', add:'Ajouter', zoom:'Agrandir la photo :', removeA:'Retirer :', addA:'Ajouter :', removeOne:'Retirer un', addOne:'Ajouter un', soon:'Photo bientôt', soonA:'photo bientôt',
+      unit:'l’unité', empty:'Ta commande est vide. Ferme cette fenêtre et choisis tes plats.',
+      eCart:'Ajoute au moins un plat.', eName:'Écris ton prénom ou ton nom.', ePhone:'Numéro invalide. Exemple : ⁦06 12 34 56 78⁩.', eAddr:'Écris ton adresse ou un repère, ou partage ta position.',
+      stSent:'WhatsApp s’ouvre avec ton message. Appuie sur Envoyer pour confirmer ta commande.', stCopied:'Message copié. Colle-le dans WhatsApp.', stCopyFail:'Copie impossible ici. Copie le texte de l’aperçu.',
+      locNone:'Position indisponible. Écris ton adresse.', locWait:'Recherche de ta position…', locOk:'Position ajoutée ✓', locDenied:'Position refusée. Écris ton adresse.',
+      mTitle:'Nouvelle commande MacRoy', mOrder:'Commande', mClient:'Client', mName:'Nom', mPhone:'Téléphone', mMode:'Mode', mAddr:'Adresse', mPos:'Position', mNote:'Remarques', mLang:'Langue du client'
+    },
+    ar: {
+      title:'MacRoy | القائمة والطلب عبر الإنترنت', desc:'قائمة MacRoy في العيون: Mac N’Cheese وتاكوس وساندويتش وراب وبرغر وأجنحة دجاج. اطلب عبر واتساب.',
+      langAria:'اللغة', banner1:'الافتتاح يوم السبت 19 دجنبر في العيون.', banner2:'تتم معالجة الطلبات ابتداءً من يوم الافتتاح.',
+      h1a:'اختر، اطلب،', h1b:'واستمتع.', lead:'أضف أطباقك، واكتب اسمك وموقعك، ثم أرسل طلبك عبر واتساب. ونحن نتكفل بالباقي.',
+      stepsAria:'كيف تطلب', step1:'اختر أطباقك', step2:'املأ معلوماتك', step3:'أرسل عبر واتساب',
+      bandAria:'معلومات مفيدة', b1t:'كل الأطباق مع بطاطس مقلية + صلصة', b1d:'تُقدَّم أطباق الماك والتاكوس والساندويتش والبانيني مع بطاطس مقلية وصلصة.',
+      b2t:'التوصيل متوفر', b2a:'رسوم التوصيل:', perOrder:'لكل طلب.', b3t:'اطلب عبر واتساب', b3d:'تصلنا سلتك مع اسمك ورقم هاتفك وموقعك.',
+      navAria:'الأصناف', menuAria:'القائمة', city:'العيون', footPrice:'الأسعار بالدرهم. التوصيل:',
+      viewOrder:'عرض السلة', sheetTitle:'السلة', close:'إغلاق', subtotal:'المجموع الفرعي', delivery:'التوصيل', total:'المجموع',
+      howServed:'كيف تريد استلام طلبك؟', takeaway:'سفري / في المحل', nameLab:'الاسم', namePh:'مثال: سارة',
+      phoneLab:'رقم الهاتف', addrLab:'العنوان', addrPh:'الحي، الشارع، العمارة، معلم قريب…', locBtn:'📍 مشاركة موقعي',
+      noteLab:'ملاحظات (اختياري)', notePh:'الصلصة، بدون حار، الطابق…', preview:'معاينة رسالة واتساب', send:'اطلب عبر واتساب', copy:'نسخ الرسالة',
+      lbAria:'صورة الطبق', lbClose:'إغلاق الصورة', add:'أضف', zoom:'تكبير الصورة:', removeA:'إزالة:', addA:'إضافة:', removeOne:'إزالة واحد:', addOne:'إضافة واحد:', soon:'الصورة قريبًا', soonA:'الصورة قريبًا',
+      unit:'للوحدة', empty:'سلتك فارغة. أغلق هذه النافذة واختر أطباقك.',
+      eCart:'أضف طبقًا واحدًا على الأقل.', eName:'اكتب اسمك.', ePhone:'رقم غير صحيح. مثال: ⁦06 12 34 56 78⁩', eAddr:'اكتب عنوانك أو أقرب معلم، أو شارك موقعك.',
+      stSent:'سيفتح واتساب مع رسالتك. اضغط على إرسال لتأكيد طلبك.', stCopied:'تم نسخ الرسالة. الصقها في واتساب.', stCopyFail:'تعذر النسخ هنا. انسخ نص المعاينة.',
+      locNone:'الموقع غير متاح. اكتب عنوانك.', locWait:'جاري تحديد موقعك…', locOk:'تمت إضافة الموقع ✓', locDenied:'تم رفض الموقع. اكتب عنوانك.',
+      mTitle:'طلب جديد MacRoy', mOrder:'الطلب', mClient:'الزبون', mName:'الاسم', mPhone:'الهاتف', mMode:'طريقة الاستلام', mAddr:'العنوان', mPos:'الموقع', mNote:'ملاحظات', mLang:'لغة الزبون',
+      cur:'درهم', 'note.Servi avec frites + sauce':'يُقدَّم مع بطاطس مقلية + صلصة',
+      'cat.mac':'Mac N’Cheese', 'cat.tacos':'Tacos N’Cheese', 'cat.sandwich':'ساندويتش', 'cat.panini':'Panini N’Cheese', 'cat.frites':'Frites N’Cheese',
+      'cat.wraps':'راب', 'cat.burger-cheese':'برغر بالجبن', 'cat.burger-bigmac':'برغر Big Mac', 'cat.wings':'أجنحة دجاج', 'cat.boisson':'مشروبات',
+      'it.Normal':'عادي', 'it.Spicy':'حار', 'it.Crispy':'مقرمش', 'it.Cordon bleu':'كوردون بلو', 'it.Viande hachée':'لحم مفروم', 'it.Merguez':'مرقاز',
+      'it.Mix':'ميكس', 'it.Thon':'تونة', 'it.Kafta':'كفتة', 'it.Crispy poulet':'دجاج مقرمش',
+      'it.Wrap Shawarma':'راب شاورما', 'it.Wrap Crispy':'راب مقرمش', 'it.Wrap Thon':'راب تونة', 'it.Wrap Kafta':'راب كفتة', 'it.XL':'XL', 'it.XXL':'XXL',
+      'it.Wings caramélisés':'أجنحة دجاج بالكراميل', 'it.Wings crispy':'أجنحة دجاج مقرمشة', 'it.Wings Mix':'أجنحة دجاج ميكس',
+      'it.Bissap naturel':'كركديه طبيعي', 'd.5 pièces + frites':'5 قطع + بطاطس مقلية', 'd.Menthe et citron':'نعناع وليمون'
+    },
+    en: {
+      title:'MacRoy Online menu', desc:'MacRoy online menu in Laayoune: Mac N’Cheese, tacos, sandwiches, wraps, burgers and wings. Order on WhatsApp.',
+      langAria:'Language', banner1:'Opening on Saturday 19 December in Laayoune.', banner2:'Orders are processed from the opening day.',
+      h1a:'Choose, order,', h1b:'enjoy.', lead:'Add your dishes, enter your name and location, then send your order on WhatsApp. We take care of the rest.',
+      stepsAria:'How to order', step1:'Pick your dishes', step2:'Fill in your details', step3:'Send on WhatsApp',
+      bandAria:'Good to know', b1t:'Everything with fries + sauce', b1d:'Mac, tacos, sandwiches and paninis come with fries and sauce.',
+      b2t:'Delivery available', b2a:'Delivery fee:', perOrder:'per order.', b3t:'Order on WhatsApp', b3d:'We receive your cart with your name, number and location.',
+      navAria:'Categories', menuAria:'Menu', city:'Laayoune', footPrice:'Prices in dirhams (DH). Delivery:',
+      viewOrder:'View cart', sheetTitle:'Cart', close:'Close', subtotal:'Subtotal', delivery:'Delivery', total:'Total',
+      howServed:'How do you want your order?', takeaway:'Takeaway / Dine in', nameLab:'Name', namePh:'E.g. Sara',
+      phoneLab:'Phone', addrLab:'Address', addrPh:'Area, street, building, known landmark…', locBtn:'📍 My location',
+      noteLab:'Notes (optional)', notePh:'Sauce, no chili, floor…', preview:'WhatsApp message preview', send:'Order on WhatsApp', copy:'Copy the message',
+      lbAria:'Dish photo', lbClose:'Close the photo', add:'Add', zoom:'Enlarge the photo:', removeA:'Remove:', addA:'Add:', removeOne:'Remove one', addOne:'Add one more', soon:'Photo coming soon', soonA:'photo coming soon',
+      unit:'each', empty:'Your cart is empty. Close this window and pick your dishes.',
+      eCart:'Add at least one dish.', eName:'Enter your name.', ePhone:'Invalid number. Example: ⁦06 12 34 56 78⁩.', eAddr:'Enter your address or a landmark, or share your location.',
+      stSent:'WhatsApp opens with your message. Tap Send to confirm your order.', stCopied:'Message copied. Paste it in WhatsApp.', stCopyFail:'Cannot copy here. Copy the preview text.',
+      locNone:'Location unavailable. Enter your address.', locWait:'Finding your location…', locOk:'Location added ✓', locDenied:'Location denied. Enter your address.',
+      mTitle:'New MacRoy order', mOrder:'Order', mClient:'Customer', mName:'Name', mPhone:'Phone', mMode:'Mode', mAddr:'Address', mPos:'Location', mNote:'Notes', mLang:'Customer language',
+      cur:'DH', 'note.Servi avec frites + sauce':'Served with fries + sauce',
+      'cat.mac':'Mac N’Cheese', 'cat.tacos':'Tacos N’Cheese', 'cat.sandwich':'Sandwich', 'cat.panini':'Panini N’Cheese', 'cat.frites':'Frites N’Cheese',
+      'cat.wraps':'Wraps', 'cat.burger-cheese':'Cheese Burger', 'cat.burger-bigmac':'Big Mac Burger', 'cat.wings':'Wings', 'cat.boisson':'Drinks',
+      'it.Normal':'Regular', 'it.Spicy':'Spicy', 'it.Crispy':'Crispy', 'it.Cordon bleu':'Cordon bleu', 'it.Viande hachée':'Minced meat', 'it.Merguez':'Merguez',
+      'it.Mix':'Mix', 'it.Thon':'Tuna', 'it.Kafta':'Kafta', 'it.Crispy poulet':'Crispy chicken',
+      'it.Wrap Shawarma':'Shawarma wrap', 'it.Wrap Crispy':'Crispy wrap', 'it.Wrap Thon':'Tuna wrap', 'it.Wrap Kafta':'Kafta wrap', 'it.XL':'XL', 'it.XXL':'XXL',
+      'it.Wings caramélisés':'Caramelized wings', 'it.Wings crispy':'Crispy wings', 'it.Wings Mix':'Wings mix',
+      'it.Bissap naturel':'Natural bissap', 'd.5 pièces + frites':'5 pieces + fries', 'd.Menthe et citron':'Mint and lemon'
+    }
+  };
+  const LANGS = Object.keys(I18N);
+  const DEV = !location.hostname || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  const warned = new Set();
+  let lang = 'fr';
+  // t(clé, défaut, langue) : langue -> français -> défaut. Jamais de clé brute à l'écran.
+  const t = (k, def = '', l = lang) => {
+    const v = I18N[l] && I18N[l][k];
+    if (v != null) return v;
+    if (l !== 'fr' && DEV && !warned.has(l + k)) { warned.add(l + k); console.warn(`[i18n] ${l} : « ${k} » manquant, repli en français`); }
+    return I18N.fr[k] ?? def;
   };
 
   /* ---------- Menu (prix confirmés par le client) ---------- */
@@ -418,55 +518,46 @@ dialog.lb .x{position:absolute;top:-52px;right:0;background:#111111;color:var(--
   const SOON = '<svg viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12C12 4 25 18 38 11S62 3 75 11s18 6 25 2V20H0z" fill="#FFC20E"/></svg>';
 
   const $ = (s, r = document) => r.querySelector(s);
-  const money = n => n + ' ' + CONFIG.currency;
+  const money = (n, l = lang) => n + ' ' + t('cur', CONFIG.currency, l);
   const cart = new Map();
   const catalog = new Map();
   let coords = null;
 
   MENU.forEach(cat => cat.items.forEach((it, i) => {
-    catalog.set(cat.id + '-' + i, { id: cat.id + '-' + i, name: it[0], price: it[1],
-      label: cat.solo || cat.full ? it[0] : cat.title + ' ' + it[0], food: !cat.solo, img: it[3] });
+    catalog.set(cat.id + '-' + i, { id: cat.id + '-' + i, cat, n: it[0], price: it[1], d: it[2], food: !cat.solo, img: it[3] });
   }));
+  const itemName = (n, l = lang) => t('it.' + n, n, l);
+  const catName = (cat, l = lang) => t('cat.' + cat.id, cat.title, l);
+  // Nom complet : « Burger Cheese XL » ; « Wrap Thon » (full) et « Bissap naturel » (solo) sans préfixe
+  const label = (p, l = lang) => p.cat.solo || p.cat.full ? itemName(p.n, l) : catName(p.cat, l) + ' ' + itemName(p.n, l);
+  const labelHTML = p => p.cat.solo || p.cat.full ? itemName(p.n) : `<bdi>${catName(p.cat)}</bdi> ${itemName(p.n)}`;
 
   /* ---------- Rendu du menu ---------- */
   let shown = 0; // les 4 premières photos en eager, le reste en lazy
-  const photo = (cat, it) => {
-    const alt = `${cat.title} ${it[0]} MacRoy`;
-    if (!it[3]) return `<div class="ph soon" role="img" aria-label="${alt} : photo bientôt"><span>Photo bientôt</span>${SOON}</div>`;
-    return `<button type="button" class="ph" data-zoom="${it[3]}" aria-label="Agrandir la photo : ${alt}"><img src="${it[3]}" alt="${alt}" width="800" height="800" loading="${shown++ < 4 ? 'eager' : 'lazy'}" decoding="async"></button>`;
+  const soonHTML = alt => `<div class="ph soon" role="img" aria-label="${alt} : ${t('soonA')}"><span>${t('soon')}</span>${SOON}</div>`;
+  const photo = p => {
+    const alt = `${label(p)} MacRoy`;
+    if (!p.img) return soonHTML(alt);
+    return `<button type="button" class="ph" data-zoom="${p.img}" aria-label="${t('zoom')} ${alt}"><img src="${p.img}" alt="${alt}" width="800" height="800" loading="${shown++ < 4 ? 'eager' : 'lazy'}" decoding="async"></button>`;
   };
-  const card = (cat, it, i) => {
-    const id = cat.id + '-' + i;
-    return `<article class="card" data-card="${id}">
-      ${photo(cat, it)}
-      <div class="card-top"><h3>${it[0]}</h3><span class="price">${money(it[1])}</span></div>
-      ${it[2] ? `<p class="desc">${it[2]}</p>` : ''}
+  const card = p => `<article class="card" data-card="${p.id}">
+      ${photo(p)}
+      <div class="card-top"><h3>${itemName(p.n)}</h3><span class="price">${money(p.price)}</span></div>
+      ${p.d ? `<p class="desc">${t('d.' + p.d, p.d)}</p>` : ''}
       <div>
-        <button type="button" class="add" data-add="${id}">Ajouter</button>
+        <button type="button" class="add" data-add="${p.id}">${t('add')}</button>
         <div class="step" hidden>
-          <button type="button" data-dec="${id}" aria-label="Retirer : ${cat.title} ${it[0]}">−</button>
+          <button type="button" data-dec="${p.id}" aria-label="${t('removeA')} ${label(p)}">−</button>
           <output aria-live="polite">0</output>
-          <button type="button" data-inc="${id}" aria-label="Ajouter : ${cat.title} ${it[0]}">+</button>
+          <button type="button" data-inc="${p.id}" aria-label="${t('addA')} ${label(p)}">+</button>
         </div>
       </div></article>`;
-  };
   // Photo absente (404) → placeholder de marque, jamais d'image cassée. Un fichier ajouté plus tard s'affiche sans changer le code.
   document.addEventListener('error', e => {
     const img = e.target; if (img.tagName !== 'IMG') return;
     if (img.classList.contains('thumb')) img.outerHTML = '<span class="thumb soon" aria-hidden="true"></span>';
-    else if (img.parentNode.matches('.ph')) img.parentNode.outerHTML = `<div class="ph soon" role="img" aria-label="${img.alt} : photo bientôt"><span>Photo bientôt</span>${SOON}</div>`;
+    else if (img.parentNode.matches('.ph')) img.parentNode.outerHTML = soonHTML(img.alt);
   }, true);
-  $('#menu').innerHTML = MENU.map(cat => `
-    <section class="cat" id="${cat.id}" aria-labelledby="h-${cat.id}">
-      <header class="cat-head">
-        <svg class="cat-ic" aria-hidden="true"><use href="#${cat.icon}"/></svg>
-        <h2 id="h-${cat.id}">${cat.title}</h2>${cat.note ? `<span class="note">${cat.note}</span>` : ''}
-      </header>
-      <div class="grid">${cat.items.map((it, i) => card(cat, it, i)).join('')}</div>
-    </section>`).join('');
-
-  $('#nav').innerHTML = MENU.map(cat =>
-    `<a class="pill" href="#${cat.id}" data-target="${cat.id}"><svg aria-hidden="true"><use href="#${cat.icon}"/></svg>${cat.title}</a>`).join('');
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   $('#nav').addEventListener('click', e => {
@@ -474,15 +565,31 @@ dialog.lb .x{position:absolute;top:-52px;right:0;background:#111111;color:var(--
     e.preventDefault();
     document.getElementById(a.dataset.target).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   });
-  const pills = [...document.querySelectorAll('.pill')];
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(entries => entries.forEach(en => {
-      if (!en.isIntersecting) return;
-      pills.forEach(p => p.classList.toggle('on', p.dataset.target === en.target.id));
-      const on = pills.find(p => p.classList.contains('on'));
-      if (on) $('#nav').scrollTo({ left: on.offsetLeft - 20, behavior: reduce ? 'auto' : 'smooth' });
-    }), { rootMargin: '-45% 0px -50% 0px' });
-    document.querySelectorAll('.cat').forEach(s => io.observe(s));
+  let pills = [];
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(entries => entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    pills.forEach(p => p.classList.toggle('on', p.dataset.target === en.target.id));
+    const on = pills.find(p => p.classList.contains('on')); if (!on) return;
+    const nav = $('#nav'), r = on.getBoundingClientRect(), n = nav.getBoundingClientRect();
+    nav.scrollBy({ left: document.dir === 'rtl' ? r.right - n.right + 20 : r.left - n.left - 20, behavior: reduce ? 'auto' : 'smooth' });
+  }), { rootMargin: '-45% 0px -50% 0px' }) : null;
+
+  function renderMenu() {
+    shown = 0;
+    const active = (pills.find(p => p.classList.contains('on')) || {}).dataset;
+    $('#menu').innerHTML = MENU.map(cat => `
+    <section class="cat" id="${cat.id}" aria-labelledby="h-${cat.id}">
+      <header class="cat-head">
+        <svg class="cat-ic" aria-hidden="true"><use href="#${cat.icon}"/></svg>
+        <h2 id="h-${cat.id}">${catName(cat)}</h2>${cat.note ? `<span class="note">${t('note.' + cat.note, cat.note)}</span>` : ''}
+      </header>
+      <div class="grid">${cat.items.map((it, i) => card(catalog.get(cat.id + '-' + i))).join('')}</div>
+    </section>`).join('');
+    $('#nav').innerHTML = MENU.map(cat =>
+      `<a class="pill" href="#${cat.id}" data-target="${cat.id}"><svg aria-hidden="true"><use href="#${cat.icon}"/></svg>${catName(cat)}</a>`).join('');
+    pills = [...document.querySelectorAll('.pill')];
+    (pills.find(p => active && p.dataset.target === active.target) || pills[0]).classList.add('on');
+    if (io) { io.disconnect(); document.querySelectorAll('.cat').forEach(s => io.observe(s)); }
   }
 
   /* ---------- Panier ---------- */
@@ -514,31 +621,34 @@ dialog.lb .x{position:absolute;top:-52px;right:0;background:#111111;color:var(--
       const p = catalog.get(id);
       return `<li class="line">
         ${p.img ? `<img class="thumb" src="${thumb(p.img)}" alt="" width="160" height="160" decoding="async">` : '<span class="thumb soon" aria-hidden="true"></span>'}
-        <div class="line-info"><strong>${p.label}</strong><span>${money(p.price)} l’unité</span></div>
+        <div class="line-info"><strong>${labelHTML(p)}</strong><span>${money(p.price)} ${t('unit')}</span></div>
         <span class="line-total">${money(p.price * q)}</span>
-        <div class="step small"><button type="button" data-dec="${id}" aria-label="Retirer un ${p.label}">−</button><output>${q}</output><button type="button" data-inc="${id}" aria-label="Ajouter un ${p.label}">+</button></div>
+        <div class="step small"><button type="button" data-dec="${id}" aria-label="${t('removeOne')} ${label(p)}">−</button><output>${q}</output><button type="button" data-inc="${id}" aria-label="${t('addOne')} ${label(p)}">+</button></div>
       </li>`;
     }).join('');
-    $('#lines').innerHTML = rows || '<li class="empty">Ta commande est vide. Ferme cette fenêtre et choisis tes plats.</li>';
+    $('#lines').innerHTML = rows || `<li class="empty">${t('empty')}</li>`;
   }
 
   /* ---------- Message WhatsApp ---------- */
+  // Message pour l'équipe : langue fixe (CONFIG.orderMessageLang), quelle que soit la langue de l'interface
   function buildMessage() {
+    const L = CONFIG.orderMessageLang, m = k => t(k, '', L), cur = n => money(n, L);
     const name = $('#name').value.trim(), phone = $('#phone').value.trim();
     const addr = $('#addr').value.trim(), note = $('#note').value.trim();
     const liv = mode() === 'livraison';
-    const lines = [...cart].map(([id, q]) => { const p = catalog.get(id); return `• ${q} x ${p.label} (${money(p.price * q)})`; });
-    const out = ['*Nouvelle commande MacRoy*', '', '*Commande*', ...lines];
-    if ([...cart.keys()].some(id => catalog.get(id).food)) out.push('_Tout avec frites + sauce_');
-    out.push('', `Sous-total : ${money(total())}`);
-    if (liv) out.push(`Livraison : ${money(CONFIG.deliveryFee)}`);
-    out.push(`*Total : ${money(grand())}*`);
-    out.push('', '*Client*', `Nom : ${name || '-'}`, `Téléphone : ${phone || '-'}`, `Mode : ${liv ? 'Livraison' : 'À emporter / sur place'}`);
+    const lines = [...cart].map(([id, q]) => { const p = catalog.get(id); return `• ${q} x ${label(p, L)} (${cur(p.price * q)})`; });
+    const out = [`*${m('mTitle')}*`, '', `*${m('mOrder')}*`, ...lines];
+    if ([...cart.keys()].some(id => catalog.get(id).food)) out.push(`_${m('b1t')}_`);
+    out.push('', `${m('subtotal')} : ${cur(total())}`);
+    if (liv) out.push(`${m('delivery')} : ${cur(CONFIG.deliveryFee)}`);
+    out.push(`*${m('total')} : ${cur(grand())}*`);
+    out.push('', `*${m('mClient')}*`, `${m('mName')} : ${name || '-'}`, `${m('mPhone')} : ${phone || '-'}`, `${m('mMode')} : ${liv ? m('delivery') : m('takeaway')}`,
+      `${m('mLang')} : ${lang.toUpperCase()}`);
     if (liv) {
-      out.push(`Adresse : ${addr || '-'}`);
-      if (coords) out.push(`Position : https://maps.google.com/?q=${coords.lat},${coords.lng}`);
+      out.push(`${m('mAddr')} : ${addr || '-'}`);
+      if (coords) out.push(`${m('mPos')} : https://maps.google.com/?q=${coords.lat},${coords.lng}`);
     }
-    if (note) out.push(`Remarques : ${note}`);
+    if (note) out.push(`${m('mNote')} : ${note}`);
     return out.join('\n');
   }
   const waURL = () => 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(buildMessage());
@@ -547,20 +657,22 @@ dialog.lb .x{position:absolute;top:-52px;right:0;background:#111111;color:var(--
   const normPhone = v => { let d = v.replace(/\D/g, ''); if (d.startsWith('00212')) d = '0' + d.slice(5); else if (d.startsWith('212')) d = '0' + d.slice(3); return d; };
   function validate() {
     const e = {};
-    if (!cart.size) e.cart = 'Ajoute au moins un plat.';
-    if ($('#name').value.trim().length < 2) e.name = 'Écris ton prénom ou ton nom.';
-    if (!/^0[5-7]\d{8}$/.test(normPhone($('#phone').value))) e.phone = 'Numéro invalide. Exemple : 06 12 34 56 78.';
-    if (mode() === 'livraison' && !$('#addr').value.trim() && !coords) e.addr = 'Écris ton adresse ou un repère, ou partage ta position.';
+    if (!cart.size) e.cart = 'eCart';
+    if ($('#name').value.trim().length < 2) e.name = 'eName';
+    if (!/^0[5-7]\d{8}$/.test(normPhone($('#phone').value))) e.phone = 'ePhone';
+    if (mode() === 'livraison' && !$('#addr').value.trim() && !coords) e.addr = 'eAddr';
     return e;
   }
+  // say(el, clé) : texte traduit, re-traduit au changement de langue
+  const say = (el, k) => { if (k) el.dataset.i18n = k; else delete el.dataset.i18n; el.textContent = k ? t(k) : ''; };
   function showErrors(e) {
     [['name', 'name'], ['phone', 'phone'], ['addr', 'addr']].forEach(([k, id]) => {
-      $('#e-' + k).textContent = e[k] || '';
+      say($('#e-' + k), e[k]);
       $('#' + id).setAttribute('aria-invalid', e[k] ? 'true' : 'false');
     });
     const first = ['name', 'phone', 'addr'].find(k => e[k]);
     if (first) $('#' + first).focus();
-    $('#status').textContent = e.cart || '';
+    say($('#status'), e.cart);
   }
 
   /* ---------- Mise à jour globale ---------- */
@@ -602,26 +714,26 @@ dialog.lb .x{position:absolute;top:-52px;right:0;background:#111111;color:var(--
     const errs = validate();
     if (Object.keys(errs).length) { e.preventDefault(); showErrors(errs); return; }
     showErrors({});
-    $('#status').textContent = 'WhatsApp s’ouvre avec ton message. Appuie sur Envoyer pour confirmer ta commande.';
+    say($('#status'), 'stSent');
   });
   $('#copyBtn').addEventListener('click', async () => {
     const errs = validate();
     if (Object.keys(errs).length) { showErrors(errs); return; }
     showErrors({});
-    try { await navigator.clipboard.writeText(buildMessage()); $('#status').textContent = 'Message copié. Colle-le dans WhatsApp.'; }
-    catch (_) { document.querySelector('details.prev').open = true; $('#status').textContent = 'Copie impossible ici. Copie le texte de l’aperçu.'; }
+    try { await navigator.clipboard.writeText(buildMessage()); say($('#status'), 'stCopied'); }
+    catch (_) { document.querySelector('details.prev').open = true; say($('#status'), 'stCopyFail'); }
   });
 
   $('#locBtn').addEventListener('click', () => {
     const st = $('#locStatus'); st.className = 'loc-status';
-    if (!navigator.geolocation) { st.textContent = 'Position indisponible. Écris ton adresse.'; return; }
-    st.textContent = 'Recherche de ta position…';
+    if (!navigator.geolocation) { say(st, 'locNone'); return; }
+    say(st, 'locWait');
     try {
       navigator.geolocation.getCurrentPosition(
-        p => { coords = { lat: p.coords.latitude.toFixed(5), lng: p.coords.longitude.toFixed(5) }; st.textContent = 'Position ajoutée ✓'; st.className = 'loc-status ok'; update(false); },
-        () => { coords = null; st.textContent = 'Position refusée. Écris ton adresse.'; },
+        p => { coords = { lat: p.coords.latitude.toFixed(5), lng: p.coords.longitude.toFixed(5) }; say(st, 'locOk'); st.className = 'loc-status ok'; update(false); },
+        () => { coords = null; say(st, 'locDenied'); },
         { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
-    } catch (_) { st.textContent = 'Position indisponible. Écris ton adresse.'; }
+    } catch (_) { say(st, 'locNone'); }
   });
 
   /* ---------- Lightbox photo : ferme avec X, clic dehors, Échap ou bouton retour ---------- */
@@ -654,11 +766,36 @@ dialog.lb .x{position:absolute;top:-52px;right:0;background:#111111;color:var(--
   }
 
   const hl = document.querySelector('.hero .logo'); if (hl) $('#footLogo').src = hl.src;
-  document.querySelectorAll("[data-fee]").forEach(el => el.textContent = money(CONFIG.deliveryFee));
+  /* ---------- Changement de langue : instantané, garde panier et mode ---------- */
+  function setLang(l, persist) {
+    lang = l;
+    const h = document.documentElement; h.lang = l; h.dir = l === 'ar' ? 'rtl' : 'ltr';
+    if (l === 'ar' && !$('#arFont')) document.head.insertAdjacentHTML('beforeend', '<link id="arFont" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700&display=swap">');
+    document.title = t('title');
+    $('meta[name="description"]').content = t('desc');
+    document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n));
+    document.querySelectorAll('[data-i18n-ph]').forEach(el => el.placeholder = t(el.dataset.i18nPh));
+    document.querySelectorAll('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
+    document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+    document.querySelectorAll('[data-fee]').forEach(el => el.textContent = money(CONFIG.deliveryFee));
+    renderMenu(); update(false);
+    if (persist) {
+      try { localStorage.setItem(CONFIG.langKey, l); } catch (_) {}
+      const u = new URL(location.href);
+      if (u.searchParams.has('lang')) { u.searchParams.set('lang', l); history.replaceState(history.state, '', u); }
+    }
+  }
+  $('.lang').addEventListener('click', e => { const b = e.target.closest('[data-lang]'); if (b) setLang(b.dataset.lang, true); });
+  // ?lang= > choix enregistré > arabe (langue par défaut à l'arrivée)
+  function pickLang() {
+    const q = new URLSearchParams(location.search).get('lang'); if (LANGS.includes(q)) return q;
+    try { const s = localStorage.getItem(CONFIG.langKey); if (LANGS.includes(s)) return s; } catch (_) {}
+    return 'ar';
+  }
+
   load();
   if (new Date() >= new Date(CONFIG.openingISO)) $('#openBanner').hidden = true;
-  const first = document.querySelector('.pill'); if (first) first.classList.add('on');
-  update(false);
+  setLang(pickLang(), false);
 })();
 </script>
 </body>

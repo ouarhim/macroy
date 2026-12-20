@@ -406,7 +406,7 @@ dialog.lb .x{position:absolute;top:-52px;inset-inline-end:0;background:#111111;c
     currency: 'DH',
     deliveryFee: 10,                    // frais de livraison fixes, ajoutés une fois par commande
     deliveryNote: '',                   // petite note grise sous les frais (vide = cachée)
-    storeKey: 'macroy.menu.v1',
+    storeKey: 'macroy.menu.v3',
     langKey: 'macroy.lang',
     orderMessageLang: 'fr'              // langue du message WhatsApp reçu par l'équipe (fr, ar ou en)
   };
@@ -454,8 +454,8 @@ dialog.lb .x{position:absolute;top:-52px;inset-inline-end:0;background:#111111;c
       'cat.mac':'Mac N’Cheese', 'cat.tacos':'Tacos N’Cheese', 'cat.sandwich':'ساندويتش', 'cat.panini':'Panini N’Cheese', 'cat.frites':'Frites N’Cheese',
       'cat.wraps':'راب', 'cat.burger-cheese':'برغر بالجبن', 'cat.burger-bigmac':'برغر Big Mac', 'cat.wings':'أجنحة دجاج', 'cat.boisson':'مشروبات',
       'it.Normal':'عادي', 'it.Spicy':'حار', 'it.Crispy':'مقرمش', 'it.Dinde':'ديك رومي', 'it.Cordon bleu':'كوردون بلو', 'it.Viande hachée':'لحم مفروم', 'it.Merguez':'مرقاز',
-      'it.Mix':'ميكس', 'it.Thon':'تونة', 'it.Kafta':'كفتة', 'it.Crispy poulet':'دجاج مقرمش',
-      'it.Wrap Shawarma':'راب شاورما', 'it.Wrap Crispy':'راب مقرمش', 'it.Wrap Thon':'راب تونة', 'it.Wrap Kafta':'راب كفتة', 'it.XL':'XL', 'it.XXL':'XXL',
+      'it.Mix':'ميكس', 'it.Kafta':'كفتة', 'it.Crispy poulet':'دجاج مقرمش',
+      'it.Wrap Shawarma':'راب شاورما', 'it.Wrap Crispy':'راب مقرمش', 'it.Wrap Kafta':'راب كفتة', 'it.XL':'XL', 'it.XXL':'XXL',
       'it.Wings caramélisés':'أجنحة دجاج بالكراميل', 'it.Wings crispy':'أجنحة دجاج مقرمشة', 'it.Wings Mix':'أجنحة دجاج ميكس',
       'it.Bissap naturel':'كركديه طبيعي', 'd.5 pièces + frites':'5 قطع + بطاطس مقلية', 'd.Menthe et citron':'نعناع وليمون'
     },
@@ -481,8 +481,8 @@ dialog.lb .x{position:absolute;top:-52px;inset-inline-end:0;background:#111111;c
       'cat.mac':'Mac N’Cheese', 'cat.tacos':'Tacos N’Cheese', 'cat.sandwich':'Sandwich', 'cat.panini':'Panini N’Cheese', 'cat.frites':'Frites N’Cheese',
       'cat.wraps':'Wraps', 'cat.burger-cheese':'Cheese Burger', 'cat.burger-bigmac':'Big Mac Burger', 'cat.wings':'Wings', 'cat.boisson':'Drinks',
       'it.Normal':'Regular', 'it.Spicy':'Spicy', 'it.Crispy':'Crispy', 'it.Dinde':'Turkey', 'it.Cordon bleu':'Cordon bleu', 'it.Viande hachée':'Minced meat', 'it.Merguez':'Merguez',
-      'it.Mix':'Mix', 'it.Thon':'Tuna', 'it.Kafta':'Kafta', 'it.Crispy poulet':'Crispy chicken',
-      'it.Wrap Shawarma':'Shawarma wrap', 'it.Wrap Crispy':'Crispy wrap', 'it.Wrap Thon':'Tuna wrap', 'it.Wrap Kafta':'Kafta wrap', 'it.XL':'XL', 'it.XXL':'XXL',
+      'it.Mix':'Mix', 'it.Kafta':'Kafta', 'it.Crispy poulet':'Crispy chicken',
+      'it.Wrap Shawarma':'Shawarma wrap', 'it.Wrap Crispy':'Crispy wrap', 'it.Wrap Kafta':'Kafta wrap', 'it.XL':'XL', 'it.XXL':'XXL',
       'it.Wings caramélisés':'Caramelized wings', 'it.Wings crispy':'Crispy wings', 'it.Wings Mix':'Wings mix',
       'it.Bissap naturel':'Natural bissap', 'd.5 pièces + frites':'5 pieces + fries', 'd.Menthe et citron':'Mint and lemon'
     }
@@ -509,20 +509,20 @@ dialog.lb .x{position:absolute;top:-52px;inset-inline-end:0;background:#111111;c
       items:[['Dinde',30,'','images/menu/tacos-dinde.webp'],['Crispy',30,'','images/menu/tacos-crispy.webp'],['Spicy',35,'','images/menu/tacos-spicy.webp'],['Viande hachée',35,'','images/menu/tacos-viande-hachee.webp'],
         ['Merguez',35,'','images/menu/tacos-merguez.webp'],['Cordon bleu',35,'','images/menu/tacos-cordon-bleu.webp'],['Mix',45,'','images/menu/tacos-mix.webp']] },
     { id:'sandwich', title:'Sandwich', icon:'ic-sandwich', note:'Servi avec frites + sauce',
-      items:[['Crispy',15,'','images/menu/sandwich-crispy.webp'],['Spicy',15,'','images/menu/sandwich-spicy.webp'],['Thon',15,'','images/menu/sandwich-thon.webp'],
+      items:[['Crispy',15,'','images/menu/sandwich-crispy.webp'],['Spicy',15,'','images/menu/sandwich-spicy.webp'],
         ['Kafta',22,'','images/menu/sandwich-kafta.webp'],['Merguez',22,'','images/menu/sandwich-merguez.webp'],['Cordon bleu',25,'','images/menu/sandwich-cordon-bleu.webp'],
         ['Mix',30,'','images/menu/sandwich-mix.webp']] },
     { id:'panini', title:'Panini N’Cheese', icon:'ic-panini', note:'Servi avec frites + sauce',
-      items:[['Crispy poulet',22,'','images/menu/panini-crispy-poulet.webp'],['Spicy',22,'','images/menu/panini-spicy.webp'],['Thon',22,'','images/menu/panini-thon.webp'],
+      items:[['Crispy poulet',22,'','images/menu/panini-crispy-poulet.webp'],['Spicy',22,'','images/menu/panini-spicy.webp'],
         ['Viande hachée',25,'','images/menu/panini-viande-hachee.webp'],['Merguez',25,'','images/menu/panini-merguez.webp'],['Cordon bleu',25,'','images/menu/panini-cordon-bleu.webp'],
         ['Mix',30,'','images/menu/panini-mix.webp']] },
     { id:'frites', title:'Frites N’Cheese', icon:'ic-frites', note:'',
       items:[['Normal',19,'','images/menu/frites-normal.webp'],['Spicy',22,'','images/menu/frites-spicy.webp'],['Crispy',30,'','images/menu/frites-crispy.webp'],
         ['Viande hachée',30,'','images/menu/frites-viande-hachee.webp'],['Merguez',30,'','images/menu/frites-merguez.webp'],['Cordon bleu',30,'','images/menu/frites-cordon-bleu.webp']] },
-    // full:true = le nom de l'article est déjà complet (panier / WhatsApp : « Wrap Thon », pas « Wraps Wrap Thon »)
+    // full:true = le nom de l'article est déjà complet (panier / WhatsApp : « Wrap Kafta », pas « Wraps Wrap Kafta »)
     { id:'wraps', title:'Wraps', icon:'ic-wrap', note:'', full:true,
       items:[['Wrap Shawarma',30,'','images/menu/wrap-shawarma.webp'],['Wrap Crispy',30,'','images/menu/wrap-crispy.webp'],
-        ['Wrap Thon',30,'','images/menu/wrap-thon.webp'],['Wrap Kafta',45,'','images/menu/wrap-kafta.webp']] },
+        ['Wrap Kafta',45,'','images/menu/wrap-kafta.webp']] },
     { id:'burger-cheese', title:'Burger Cheese', icon:'ic-burger', note:'',
       items:[['XL',45,'','images/menu/burger-cheese-xl.webp'],['XXL',60,'','images/menu/burger-cheese-xxl.webp']] },
     { id:'burger-bigmac', title:'Burger Big Mac', icon:'ic-burger', note:'',
@@ -548,7 +548,7 @@ dialog.lb .x{position:absolute;top:-52px;inset-inline-end:0;background:#111111;c
   }));
   const itemName = (n, l = lang) => t('it.' + n, n, l);
   const catName = (cat, l = lang) => t('cat.' + cat.id, cat.title, l);
-  // Nom complet : « Burger Cheese XL » ; « Wrap Thon » (full) et « Bissap naturel » (solo) sans préfixe
+  // Nom complet : « Burger Cheese XL » ; « Wrap Kafta » (full) et « Bissap naturel » (solo) sans préfixe
   const label = (p, l = lang) => p.cat.solo || p.cat.full ? itemName(p.n, l) : catName(p.cat, l) + ' ' + itemName(p.n, l);
   const labelHTML = p => p.cat.solo || p.cat.full ? itemName(p.n) : `<bdi>${catName(p.cat)}</bdi> ${itemName(p.n)}`;
 

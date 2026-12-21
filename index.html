@@ -406,7 +406,7 @@ dialog.lb .x{position:absolute;top:-52px;inset-inline-end:0;background:#111111;c
     currency: 'DH',
     deliveryFee: 10,                    // frais de livraison fixes, ajoutés une fois par commande
     deliveryNote: '',                   // petite note grise sous les frais (vide = cachée)
-    storeKey: 'macroy.menu.v3',
+    storeKey: 'macroy.menu.v4',
     langKey: 'macroy.lang',
     orderMessageLang: 'fr'              // langue du message WhatsApp reçu par l'équipe (fr, ar ou en)
   };
@@ -504,21 +504,21 @@ dialog.lb .x{position:absolute;top:-52px;inset-inline-end:0;background:#111111;c
     // item = [nom, prix, description, img (photo 800 px ou null = « Photo bientôt »)]
     { id:'mac', title:'Mac N’Cheese', icon:'ic-mac', note:'Servi avec frites + sauce',
       items:[['Normal',25,'','images/menu/mac-normal.webp'],['Spicy',28,'','images/menu/mac-spicy.webp'],['Crispy',30,'','images/menu/mac-crispy.webp'],
-        ['Cordon bleu',30,'','images/menu/mac-cordon-bleu.webp'],['Viande hachée',35,'','images/menu/mac-viande-hachee.webp'],['Merguez',35,'','images/menu/mac-merguez.webp']] },
+        ['Cordon bleu',35,'','images/menu/mac-cordon-bleu.webp'],['Viande hachée',35,'','images/menu/mac-viande-hachee.webp'],['Merguez',35,'','images/menu/mac-merguez.webp']] },
     { id:'tacos', title:'Tacos N’Cheese', icon:'ic-tacos', note:'Servi avec frites + sauce',
       items:[['Dinde',30,'','images/menu/tacos-dinde.webp'],['Crispy',30,'','images/menu/tacos-crispy.webp'],['Spicy',35,'','images/menu/tacos-spicy.webp'],['Viande hachée',35,'','images/menu/tacos-viande-hachee.webp'],
-        ['Merguez',35,'','images/menu/tacos-merguez.webp'],['Cordon bleu',35,'','images/menu/tacos-cordon-bleu.webp'],['Mix',45,'','images/menu/tacos-mix.webp']] },
+        ['Merguez',35,'','images/menu/tacos-merguez.webp'],['Cordon bleu',40,'','images/menu/tacos-cordon-bleu.webp'],['Mix',45,'','images/menu/tacos-mix.webp']] },
     { id:'sandwich', title:'Sandwich', icon:'ic-sandwich', note:'Servi avec frites + sauce',
       items:[['Crispy',15,'','images/menu/sandwich-crispy.webp'],['Spicy',15,'','images/menu/sandwich-spicy.webp'],
-        ['Kafta',22,'','images/menu/sandwich-kafta.webp'],['Merguez',22,'','images/menu/sandwich-merguez.webp'],['Cordon bleu',25,'','images/menu/sandwich-cordon-bleu.webp'],
+        ['Kafta',22,'','images/menu/sandwich-kafta.webp'],['Merguez',22,'','images/menu/sandwich-merguez.webp'],['Cordon bleu',30,'','images/menu/sandwich-cordon-bleu.webp'],
         ['Mix',30,'','images/menu/sandwich-mix.webp']] },
     { id:'panini', title:'Panini N’Cheese', icon:'ic-panini', note:'Servi avec frites + sauce',
       items:[['Crispy poulet',22,'','images/menu/panini-crispy-poulet.webp'],['Spicy',22,'','images/menu/panini-spicy.webp'],
-        ['Viande hachée',25,'','images/menu/panini-viande-hachee.webp'],['Merguez',25,'','images/menu/panini-merguez.webp'],['Cordon bleu',25,'','images/menu/panini-cordon-bleu.webp'],
+        ['Viande hachée',25,'','images/menu/panini-viande-hachee.webp'],['Merguez',25,'','images/menu/panini-merguez.webp'],['Cordon bleu',30,'','images/menu/panini-cordon-bleu.webp'],
         ['Mix',30,'','images/menu/panini-mix.webp']] },
     { id:'frites', title:'Frites N’Cheese', icon:'ic-frites', note:'',
       items:[['Normal',19,'','images/menu/frites-normal.webp'],['Spicy',22,'','images/menu/frites-spicy.webp'],['Crispy',30,'','images/menu/frites-crispy.webp'],
-        ['Viande hachée',30,'','images/menu/frites-viande-hachee.webp'],['Merguez',30,'','images/menu/frites-merguez.webp'],['Cordon bleu',30,'','images/menu/frites-cordon-bleu.webp']] },
+        ['Viande hachée',30,'','images/menu/frites-viande-hachee.webp'],['Merguez',30,'','images/menu/frites-merguez.webp'],['Cordon bleu',35,'','images/menu/frites-cordon-bleu.webp']] },
     // full:true = le nom de l'article est déjà complet (panier / WhatsApp : « Wrap Kafta », pas « Wraps Wrap Kafta »)
     { id:'wraps', title:'Wraps', icon:'ic-wrap', note:'', full:true,
       items:[['Wrap Shawarma',30,'','images/menu/wrap-shawarma.webp'],['Wrap Crispy',30,'','images/menu/wrap-crispy.webp'],

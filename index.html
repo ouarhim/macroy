@@ -69,6 +69,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <path d="M17 22a7 7 0 0 1 14 0M33 22a7 7 0 0 1 14 0" fill="none" stroke="var(--cheese)" stroke-width="5" stroke-linecap="round"/>
     <path d="M25 13a6 6 0 0 1 12 0" fill="none" stroke="var(--cheddar)" stroke-width="5" stroke-linecap="round"/>
   </symbol>
+  <symbol id="ic-pasticcio" viewBox="0 0 64 64">
+    <ellipse cx="32" cy="40" rx="26" ry="14" fill="var(--cheese)"/>
+    <path d="M6 40l4 14a4 4 0 0 0 4 3h36a4 4 0 0 0 4-3l4-14" fill="none" stroke="var(--cream)" stroke-width="3"/>
+    <ellipse cx="32" cy="38" rx="22" ry="10" fill="var(--cheddar)"/>
+    <path d="M20 36q6-4 12 0t12 0" fill="none" stroke="var(--cream)" stroke-width="3" stroke-linecap="round"/>
+    <path d="M26 26q4-8 0-14M32 24q4-8 0-14M38 26q4-8 0-14" fill="none" stroke="var(--cheese)" stroke-width="2.5" stroke-linecap="round"/>
+  </symbol>
   <symbol id="ic-tacos" viewBox="0 0 64 64">
     <path d="M6 46a26 26 0 0 1 52 0z" fill="var(--cheese)"/>
     <path d="M13 42a19 19 0 0 1 38 0" fill="none" stroke="var(--cream)" stroke-width="4" stroke-linecap="round"/>
@@ -212,6 +219,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 .cat-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
 .cat-ic{width:52px;height:52px;padding:7px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
 .cat-head h2{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:700;font-style:italic}
+.cat-badge{position:static;background:var(--cheese);color:#111;font:700 .75rem var(--font-body);padding:4px 10px;border-radius:999px;letter-spacing:.03em;box-shadow:none}
 .note{padding:4px 12px;border-radius:999px;background:rgba(255,194,14,.12);color:var(--cheese);font-size:.82rem;font-weight:500;border:1px solid rgba(255,194,14,.3)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:12px}
 .card{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:132px;padding:16px;border-radius:20px;background:var(--panel);border:1px solid var(--line);transition:border-color .2s,transform .2s,background .2s}
@@ -232,6 +240,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 .step button{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--cheese);color:#111;font:700 1.25rem/1 var(--font-body)}
 .step output{min-width:2ch;text-align:center;font:600 1.1rem var(--font-display)}
 .step.small button{width:32px;height:32px;font-size:1.1rem}
+.badge{position:absolute;top:24px;inset-inline-start:24px;z-index:2;background:var(--cheese);color:#111;font:700 .75rem var(--font-body);padding:3px 9px;border-radius:999px;letter-spacing:.03em;box-shadow:0 4px 12px rgba(0,0,0,.45);pointer-events:none}
 </style>
 <main class="wrap" id="menu" data-i18n-aria="menuAria" aria-label="Menu"></main>
 
@@ -406,7 +415,7 @@ dialog.lb .x{position:absolute;top:-52px;inset-inline-end:0;background:#111111;c
     currency: 'DH',
     deliveryFee: 10,                    // frais de livraison fixes, ajoutés une fois par commande
     deliveryNote: '',                   // petite note grise sous les frais (vide = cachée)
-    storeKey: 'macroy.menu.v4',
+    storeKey: 'macroy.menu.v5',
     langKey: 'macroy.lang',
     orderMessageLang: 'fr'              // langue du message WhatsApp reçu par l'équipe (fr, ar ou en)
   };
@@ -430,7 +439,8 @@ dialog.lb .x{position:absolute;top:-52px;inset-inline-end:0;background:#111111;c
       eCart:'Ajoute au moins un plat.', eName:'Écris ton prénom ou ton nom.', ePhone:'Numéro invalide. Exemple : ⁦06 12 34 56 78⁩.', eAddr:'Écris ton adresse ou un repère, ou partage ta position.',
       stSent:'WhatsApp s’ouvre avec ton message. Appuie sur Envoyer pour confirmer ta commande.', stCopied:'Message copié. Colle-le dans WhatsApp.', stCopyFail:'Copie impossible ici. Copie le texte de l’aperçu.',
       locNone:'Position indisponible. Écris ton adresse.', locWait:'Recherche de ta position…', locOk:'Position ajoutée ✓', locDenied:'Position refusée. Écris ton adresse.',
-      mTitle:'Nouvelle commande MacRoy', mOrder:'Commande', mClient:'Client', mName:'Nom', mPhone:'Téléphone', mMode:'Mode', mAddr:'Adresse', mPos:'Position', mNote:'Remarques', mLang:'Langue du client'
+      mTitle:'Nouvelle commande MacRoy', mOrder:'Commande', mClient:'Client', mName:'Nom', mPhone:'Téléphone', mMode:'Mode', mAddr:'Adresse', mPos:'Position', mNote:'Remarques', mLang:'Langue du client',
+      'b.Nouveau':'Nouveau'
     },
     ar: {
       title:'MacRoy | القائمة والطلب عبر الإنترنت', desc:'قائمة MacRoy في العيون: Mac N’Cheese وتاكوس وساندويتش وراب وبرغر وأجنحة دجاج. اطلب عبر واتساب.',
@@ -451,13 +461,14 @@ dialog.lb .x{position:absolute;top:-52px;inset-inline-end:0;background:#111111;c
       locNone:'الموقع غير متاح. اكتب عنوانك.', locWait:'جاري تحديد موقعك…', locOk:'تمت إضافة الموقع ✓', locDenied:'تم رفض الموقع. اكتب عنوانك.',
       mTitle:'طلب جديد MacRoy', mOrder:'الطلب', mClient:'الزبون', mName:'الاسم', mPhone:'الهاتف', mMode:'طريقة الاستلام', mAddr:'العنوان', mPos:'الموقع', mNote:'ملاحظات', mLang:'لغة الزبون',
       cur:'درهم', 'note.Servi avec frites + sauce':'يُقدَّم مع بطاطس مقلية + صلصة',
-      'cat.mac':'Mac N’Cheese', 'cat.tacos':'Tacos N’Cheese', 'cat.sandwich':'ساندويتش', 'cat.panini':'Panini N’Cheese', 'cat.frites':'Frites N’Cheese',
+      'cat.mac':'Mac N’Cheese', 'cat.pasticcio':'باستيتشيو', 'cat.tacos':'Tacos N’Cheese', 'cat.sandwich':'ساندويتش', 'cat.panini':'Panini N’Cheese', 'cat.frites':'Frites N’Cheese',
       'cat.wraps':'راب', 'cat.burger-cheese':'برغر بالجبن', 'cat.burger-bigmac':'برغر Big Mac', 'cat.wings':'أجنحة دجاج', 'cat.boisson':'مشروبات',
-      'it.Normal':'عادي', 'it.Spicy':'حار', 'it.Crispy':'مقرمش', 'it.Dinde':'ديك رومي', 'it.Cordon bleu':'كوردون بلو', 'it.Viande hachée':'لحم مفروم', 'it.Merguez':'مرقاز',
-      'it.Mix':'ميكس', 'it.Kafta':'كفتة', 'it.Crispy poulet':'دجاج مقرمش',
+      'it.Normal':'عادي', 'it.Spicy':'حار', 'it.Crispy':'مقرمش', 'it.Kefta':'كفتة', 'it.Kafta':'كفتة', 'it.Dinde':'ديك رومي', 'it.Cordon bleu':'كوردون بلو', 'it.Viande hachée':'لحم مفروم', 'it.Merguez':'مرقاز',
+      'it.Mix':'ميكس', 'it.Crispy poulet':'دجاج مقرمش',
       'it.Wrap Shawarma':'راب شاورما', 'it.Wrap Crispy':'راب مقرمش', 'it.Wrap Kafta':'راب كفتة', 'it.XL':'XL', 'it.XXL':'XXL',
       'it.Wings caramélisés':'أجنحة دجاج بالكراميل', 'it.Wings crispy':'أجنحة دجاج مقرمشة', 'it.Wings Mix':'أجنحة دجاج ميكس',
-      'it.Bissap naturel':'كركديه طبيعي', 'd.5 pièces + frites':'5 قطع + بطاطس مقلية', 'd.Menthe et citron':'نعناع وليمون'
+      'it.Bissap naturel':'كركديه طبيعي', 'd.5 pièces + frites':'5 قطع + بطاطس مقلية', 'd.Menthe et citron':'نعناع وليمون',
+      'b.Nouveau':'جديد'
     },
     en: {
       title:'MacRoy Online menu', desc:'MacRoy online menu in Laayoune: Mac N’Cheese, tacos, sandwiches, wraps, burgers and wings. Order on WhatsApp.',
@@ -478,13 +489,14 @@ dialog.lb .x{position:absolute;top:-52px;inset-inline-end:0;background:#111111;c
       locNone:'Location unavailable. Enter your address.', locWait:'Finding your location…', locOk:'Location added ✓', locDenied:'Location denied. Enter your address.',
       mTitle:'New MacRoy order', mOrder:'Order', mClient:'Customer', mName:'Name', mPhone:'Phone', mMode:'Mode', mAddr:'Address', mPos:'Location', mNote:'Notes', mLang:'Customer language',
       cur:'DH', 'note.Servi avec frites + sauce':'Served with fries + sauce',
-      'cat.mac':'Mac N’Cheese', 'cat.tacos':'Tacos N’Cheese', 'cat.sandwich':'Sandwich', 'cat.panini':'Panini N’Cheese', 'cat.frites':'Frites N’Cheese',
+      'cat.mac':'Mac N’Cheese', 'cat.pasticcio':'Pasticcio', 'cat.tacos':'Tacos N’Cheese', 'cat.sandwich':'Sandwich', 'cat.panini':'Panini N’Cheese', 'cat.frites':'Frites N’Cheese',
       'cat.wraps':'Wraps', 'cat.burger-cheese':'Cheese Burger', 'cat.burger-bigmac':'Big Mac Burger', 'cat.wings':'Wings', 'cat.boisson':'Drinks',
-      'it.Normal':'Regular', 'it.Spicy':'Spicy', 'it.Crispy':'Crispy', 'it.Dinde':'Turkey', 'it.Cordon bleu':'Cordon bleu', 'it.Viande hachée':'Minced meat', 'it.Merguez':'Merguez',
-      'it.Mix':'Mix', 'it.Kafta':'Kafta', 'it.Crispy poulet':'Crispy chicken',
+      'it.Normal':'Regular', 'it.Spicy':'Spicy', 'it.Crispy':'Crispy', 'it.Kefta':'Kefta', 'it.Kafta':'Kafta', 'it.Dinde':'Turkey', 'it.Cordon bleu':'Cordon bleu', 'it.Viande hachée':'Minced meat', 'it.Merguez':'Merguez',
+      'it.Mix':'Mix', 'it.Crispy poulet':'Crispy chicken',
       'it.Wrap Shawarma':'Shawarma wrap', 'it.Wrap Crispy':'Crispy wrap', 'it.Wrap Kafta':'Kafta wrap', 'it.XL':'XL', 'it.XXL':'XXL',
       'it.Wings caramélisés':'Caramelized wings', 'it.Wings crispy':'Crispy wings', 'it.Wings Mix':'Wings mix',
-      'it.Bissap naturel':'Natural bissap', 'd.5 pièces + frites':'5 pieces + fries', 'd.Menthe et citron':'Mint and lemon'
+      'it.Bissap naturel':'Natural bissap', 'd.5 pièces + frites':'5 pieces + fries', 'd.Menthe et citron':'Mint and lemon',
+      'b.Nouveau':'New'
     }
   };
   const LANGS = Object.keys(I18N);
@@ -505,6 +517,8 @@ dialog.lb .x{position:absolute;top:-52px;inset-inline-end:0;background:#111111;c
     { id:'mac', title:'Mac N’Cheese', icon:'ic-mac', note:'Servi avec frites + sauce',
       items:[['Normal',25,'','images/menu/mac-normal.webp'],['Spicy',28,'','images/menu/mac-spicy.webp'],['Crispy',30,'','images/menu/mac-crispy.webp'],
         ['Cordon bleu',35,'','images/menu/mac-cordon-bleu.webp'],['Viande hachée',35,'','images/menu/mac-viande-hachee.webp'],['Merguez',35,'','images/menu/mac-merguez.webp']] },
+    { id:'pasticcio', title:'Pasticcio', icon:'ic-pasticcio', note:'Servi avec frites + sauce', badge:'Nouveau',
+      items:[['Kefta',35,'','images/menu/pasticcio-kefta.webp'],['Dinde',35,'','images/menu/pasticcio-dinde.webp']] },
     { id:'tacos', title:'Tacos N’Cheese', icon:'ic-tacos', note:'Servi avec frites + sauce',
       items:[['Dinde',30,'','images/menu/tacos-dinde.webp'],['Crispy',30,'','images/menu/tacos-crispy.webp'],['Spicy',35,'','images/menu/tacos-spicy.webp'],['Viande hachée',35,'','images/menu/tacos-viande-hachee.webp'],
         ['Merguez',35,'','images/menu/tacos-merguez.webp'],['Cordon bleu',40,'','images/menu/tacos-cordon-bleu.webp'],['Mix',45,'','images/menu/tacos-mix.webp']] },
@@ -544,7 +558,7 @@ dialog.lb .x{position:absolute;top:-52px;inset-inline-end:0;background:#111111;c
   let coords = null;
 
   MENU.forEach(cat => cat.items.forEach((it, i) => {
-    catalog.set(cat.id + '-' + i, { id: cat.id + '-' + i, cat, n: it[0], price: it[1], d: it[2], food: !cat.solo, img: it[3] });
+    catalog.set(cat.id + '-' + i, { id: cat.id + '-' + i, cat, n: it[0], price: it[1], d: it[2], food: !cat.solo, img: it[3], badge: it[4] });
   }));
   const itemName = (n, l = lang) => t('it.' + n, n, l);
   const catName = (cat, l = lang) => t('cat.' + cat.id, cat.title, l);
@@ -561,6 +575,7 @@ dialog.lb .x{position:absolute;top:-52px;inset-inline-end:0;background:#111111;c
     return `<button type="button" class="ph" data-zoom="${p.img}" aria-label="${t('zoom')} ${alt}"><img src="${p.img}" alt="${alt}" width="800" height="800" loading="${shown++ < 4 ? 'eager' : 'lazy'}" decoding="async"></button>`;
   };
   const card = p => `<article class="card" data-card="${p.id}">
+      ${p.badge ? `<span class="badge">${t('b.' + p.badge, p.badge)}</span>` : ''}
       ${photo(p)}
       <div class="card-top"><h3>${itemName(p.n)}</h3><span class="price">${money(p.price)}</span></div>
       ${p.d ? `<p class="desc">${t('d.' + p.d, p.d)}</p>` : ''}
@@ -601,7 +616,7 @@ dialog.lb .x{position:absolute;top:-52px;inset-inline-end:0;background:#111111;c
     <section class="cat" id="${cat.id}" aria-labelledby="h-${cat.id}">
       <header class="cat-head">
         <svg class="cat-ic" aria-hidden="true"><use href="#${cat.icon}"/></svg>
-        <h2 id="h-${cat.id}">${catName(cat)}</h2>${cat.note ? `<span class="note">${t('note.' + cat.note, cat.note)}</span>` : ''}
+        <h2 id="h-${cat.id}">${catName(cat)}</h2>${cat.badge ? `<span class="badge cat-badge">${t('b.' + cat.badge, cat.badge)}</span>` : ''}${cat.note ? `<span class="note">${t('note.' + cat.note, cat.note)}</span>` : ''}
       </header>
       <div class="grid">${cat.items.map((it, i) => card(catalog.get(cat.id + '-' + i))).join('')}</div>
     </section>`).join('');
